@@ -6,3 +6,6 @@ data
 coverage
 .next-dev
 .next-dev-*
+
+.env.production*
+*.tsbuildinfo

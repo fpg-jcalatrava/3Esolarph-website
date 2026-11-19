@@ -47,6 +47,10 @@ Open http://localhost:3001. Changes under `src/` and `public/` are reflected wit
 
 Rebuild the development image after changing `package.json`, `package-lock.json`, or other files not mounted into the container. The production Compose setup is unchanged and still runs the optimized image.
 
+## Production image
+
+The production Compose file defaults to the version-tagged AMD64 image on Docker Hub. See [manual production instructions](docs/PRODUCTION_DOCKER.md) before deployment. The local development workflow remains separate.
+
 ## Implemented so far
 
 Public informational pages, database-backed package list and details, a simplified estimator, an inquiry form that saves to SQLite, session-based administrator login, package price editing, inquiry viewing and status updates, and a health endpoint. Contact details are intentionally absent because none were supplied.
