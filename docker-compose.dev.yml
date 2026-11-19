@@ -1,0 +1,21 @@
+services:
+  app:
+    image: 3esolarph-website:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    ports:
+      - "127.0.0.1:${DEV_PORT:-3001}:3000"
+    environment:
+      NODE_ENV: development
+      DATABASE_PATH: /app/data/3esolar.db
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./next.config.ts:/app/next.config.ts:ro
+      - dev_database:/app/data
+    init: true
+volumes:
+  dev_database:

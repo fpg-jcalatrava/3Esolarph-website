@@ -1,0 +1,1 @@
+export function estimate(bill:number,rate:number,daytime:number,shade:number){const monthly=bill/rate; const daily=monthly/30; const size=daily/(4*0.75); const generation=size*4*0.75*30*(1-shade/100); const self=Math.min(generation*daytime/100,monthly); const savings=self*rate; return {monthly,daily,size,generation,self,savings};}

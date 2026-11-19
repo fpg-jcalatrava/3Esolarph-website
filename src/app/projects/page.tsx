@@ -1,0 +1,1 @@
+import {PageHero} from '@/components/layout';export default function Page(){return <><PageHero label="Our work" title="Projects and installations."/><section className="section"><div className="wrap content"><h2>Project stories are coming soon.</h2><p>Published project details will appear here when available.</p></div></section></>}

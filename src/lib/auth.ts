@@ -1,0 +1,6 @@
+import {cookies} from 'next/headers';import {redirect} from 'next/navigation';import {createHash,randomBytes} from 'node:crypto';import db from './db';
+const hash=(s:string)=>createHash('sha256').update(s).digest('hex');
+export async function currentAdmin(){const token=(await cookies()).get('session')?.value;if(!token)return null;return db.prepare('SELECT admin_users.id, admin_users.email FROM sessions JOIN admin_users ON admin_users.id=sessions.admin_id WHERE sessions.id=? AND sessions.expires_at>?').get(hash(token),Date.now()) as {id:number;email:string}|undefined}
+export async function requireAdmin(){const user=await currentAdmin();if(!user)redirect('/admin/login');return user}
+export async function createSession(id:number){const token=randomBytes(32).toString('hex');const expires=Date.now()+8*60*60*1000;db.prepare('INSERT INTO sessions VALUES (?,?,?)').run(hash(token),id,expires);(await cookies()).set('session',token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/',expires:new Date(expires)});}
+export async function endSession(){const store=await cookies();const token=store.get('session')?.value;if(token)db.prepare('DELETE FROM sessions WHERE id=?').run(hash(token));store.delete('session')}

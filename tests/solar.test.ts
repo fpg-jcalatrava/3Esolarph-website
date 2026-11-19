@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {estimate} from '../src/lib/solar';
+describe('solar estimate',()=>{it('caps self-consumption and calculates savings from self-consumed energy',()=>{const r=estimate(1200,12,100,0);expect(r.monthly).toBe(100);expect(r.self).toBeLessThanOrEqual(100);expect(r.savings).toBe(r.self*12)});it('reduces generation with shade',()=>{expect(estimate(5000,12,60,20).generation).toBeLessThan(estimate(5000,12,60,0).generation)})});
