@@ -1,4 +1,4 @@
-# 3Es Solar Solutions and Services
+# 3Es Solar Energy Solutions and Services
 
 **Work in progress: not production ready.** This repository contains an initial Next.js implementation. It does not yet meet the security, administration, deployment, and testing acceptance criteria in the supplied brief. Do not expose it to the public or use it to collect real customer data until those gaps are resolved.
 
@@ -59,7 +59,7 @@ Public informational pages, database-backed package list and details, a simplifi
 
 - Login and inquiry rate limiting, duplicate submission prevention, robust spam protection, audit logging, CSRF review, status history, and notification delivery are incomplete.
 - Admin CRUD, content and settings management, project publishing, secure media uploads, inquiry notes, search, filters and CSV export are incomplete.
-- The estimator lacks package recommendations, backup inputs and payback calculation; its simplified self-consumption model needs domain review.
+- The estimator recommends published packages and provides illustrative package-based savings. It lacks backup inputs and payback calculation; its simplified self-consumption model needs domain review.
 - Database schema uses initialization on startup, not versioned Drizzle migrations; there is no safe deployment or rollback procedure yet.
 - Backup and restore, CI/CD, full accessibility and security review, integration and end-to-end tests, and production container verification remain outstanding.
 - Privacy and terms text are placeholders requiring business and legal review. No actual project photography or verified contact information was supplied.

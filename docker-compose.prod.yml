@@ -1,6 +1,6 @@
 services:
   app:
-    image: ${PRODUCTION_IMAGE:-fpgjcalatrava/3esolarph-website:release-1}
+    image: ${PRODUCTION_IMAGE:-fpgjcalatrava/3esolarph-website:release-20261125-105000}
     container_name: 3esolarph-prod-app
     restart: unless-stopped
     ports:

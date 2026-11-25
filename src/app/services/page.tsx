@@ -1,1 +1,5 @@
-import {PageHero} from '@/components/layout';export default function Page(){return <><PageHero label="Our services" title="From first questions to ongoing support.">A considered approach to solar generation, storage and electrical integration.</PageHero><section className="section"><div className="wrap service-grid">{[['Residential solar','Solar solutions tailored to household needs.'],['Commercial solar','System planning for businesses and facilities.'],['Hybrid systems','Solar generation, battery storage and grid connection in one system.'],['Battery storage','Storage options informed by your backup requirements.'],['Equipment supply','Carefully selected solar and electrical equipment for a dependable system.'],['Electrical integration','Integration with the property’s electrical system.'],['Consultation','Discuss usage, site conditions and suitable system sizing.'],['Maintenance & support','After-sales support and maintenance services.']].map(x=><article className="service" key={x[0]}><h3>{x[0]}</h3><p>{x[1]}</p></article>)}</div></section></>}
+import { redirect } from 'next/navigation';
+
+export default function ServicesPage() {
+  redirect('/solar-packages');
+}
