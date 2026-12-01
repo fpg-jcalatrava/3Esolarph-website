@@ -69,8 +69,8 @@ describe('package-based solar estimate', () => {
     const extra = estimateExtraBattery(16000, 16, 20, 10, small);
     const withExtra = estimatePackage(16000, 16, 20, 10, { ...small, batteries: 2 });
     expect(extra.additionalMonthlySavings).toBeCloseTo(withExtra.monthlySavings - base.monthlySavings);
-    expect(extra.paybackMinYears).toBeCloseTo(130000 / (extra.additionalMonthlySavings * 12));
-    expect(extra.paybackMaxYears).toBeCloseTo(140000 / (extra.additionalMonthlySavings * 12));
+    expect(extra.paybackMinYears).toBeCloseTo(135000 / (extra.additionalMonthlySavings * 12));
+    expect(extra.paybackMaxYears).toBeCloseTo(135000 / (extra.additionalMonthlySavings * 12));
     expect(extra.estimatedMonthlyBill).toBeCloseTo(withExtra.estimatedMonthlyBill);
   });
   it('does not claim a payback when an extra battery cannot offset evening demand', () => {

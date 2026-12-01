@@ -806,3 +806,71 @@ details summary { cursor: pointer; }
 .finder-battery-stats small { color:var(--muted); font-size:11px; line-height:1.5; }
 .finder-battery-card .finder-battery-caveat { border-top:1px solid #dce9da; padding-top:14px; font-size:12px; }
 @media(max-width:480px) { .finder-battery-stats { grid-template-columns:1fr; } }
+.custom-starting-note { color:#d5e9d9; font-size:13px; line-height:1.6; margin:18px 0 0; }
+.custom-intro { color:var(--ink-soft); font-size:14px; line-height:1.6; margin:16px 0; }
+.custom-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.custom-controls .field { font-size:12px; min-width:0; }
+.custom-controls input { min-width:0; }
+@media(max-width:600px) { .custom-controls { grid-template-columns:1fr; } }
+.custom-cost-summary { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; margin-top:16px; padding:16px; border:1px solid #dce9da; border-radius:9px; background:#fff; }
+.custom-cost-summary span { font-size:13px; color:var(--ink-soft); }
+.custom-cost-summary strong { font-size:17px; color:var(--primary-strong); }
+.custom-cost-summary small { flex-basis:100%; color:var(--muted); font-size:11px; line-height:1.5; }
+
+/* Keep the first view focused on the bill, recommendation and investment. */
+.finder-compare-details { border-top:1px solid #ffffff30; margin-top:18px; padding-top:14px; color:#d5e9d9; font-size:13px; }
+.finder-compare-details summary,.finder-simple-details summary { cursor:pointer; font-weight:700; }
+.finder-compare-details .finder-compare { border:0; padding-top:14px; }
+.finder-simple-note { color:#687d6b; font-size:12px; line-height:1.6; margin:12px 0 0; }
+.finder-simple-details { border-top:1px solid #dce9da; margin-top:20px; padding-top:15px; color:#315741; font-size:13px; }
+.finder-simple-details p { color:#687d6b; line-height:1.6; }
+.finder-simple-details .custom-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.finder-reset-upgrades { border:0; padding:0; background:none; color:#216a3c; cursor:pointer; font-weight:700; text-decoration:underline; }
+.finder-investment { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; border-top:1px solid #dce9da; margin-top:20px; padding-top:20px; }
+.finder-investment span,.finder-investment strong,.finder-investment small { display:block; }
+.finder-investment span { color:#718775; font-size:10px; letter-spacing:.07em; font-weight:700; }
+.finder-investment strong { color:#154a2c; font-size:24px; letter-spacing:-.035em; margin:5px 0; overflow-wrap:anywhere; }
+.finder-investment small { color:#687d6b; font-size:12px; line-height:1.5; }
+@media(max-width:480px) { .finder-investment { grid-template-columns:1fr; } }
+
+.finder-battery-card .finder-charging-note { border-left:3px solid #83b850; padding:12px 14px; background:#edf6e9; font-size:13px; }
+.finder-charging-note strong { display:block; color:#154a2c; margin-bottom:4px; }
+
+.finder-system-size { margin-top:28px; padding-bottom:20px; border-bottom:1px solid #ffffff30; }
+.finder-system-size strong,.finder-system-size span { display:block; }
+.finder-system-size strong { font-size:clamp(30px,4vw,42px); line-height:1.1; letter-spacing:-.04em; }
+.finder-system-size span { color:#b8d5c0; font-size:13px; margin-top:6px; }
+.finder-support-card { margin-top:14px; padding:2px 24px 16px; border:1px solid #dce9da; border-radius:14px; background:#f7fbf5; }
+.finder-support-card .finder-simple-details:first-child { margin-top:0; border-top:0; }
+.finder-invalid-reset { display:block; margin-top:14px; }
+.finder-ten-year { margin-top:20px; padding:16px; border-radius:9px; background:#eff8e7; }
+.finder-ten-year span,.finder-ten-year strong,.finder-ten-year small { display:block; }
+.finder-ten-year span { color:#718775; font-size:10px; letter-spacing:.07em; font-weight:700; }
+.finder-ten-year strong { color:#154a2c; font-size:24px; overflow-wrap:anywhere; }
+.finder-ten-year small { color:#687d6b; font-size:12px; line-height:1.5; }
+.finder-configure { border-top:1px solid #ffffff30; margin-top:12px; padding-top:18px; }
+.finder-configure summary { display:inline-block; padding:10px 15px; border:1px solid #b9d9bd; border-radius:7px; color:#fff; cursor:pointer; font-size:13px; font-weight:700; list-style:none; }
+.finder-configure summary::-webkit-details-marker { display:none; }
+.finder-configure summary:hover { background:#ffffff1a; }
+.finder-configure p { color:#d3e6d7; font-size:13px; line-height:1.6; }
+.finder-configure-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
+.finder-configure-fields .field { color:#e9f5ea; font-size:12px; }
+.finder-configure-fields input { min-width:0; color:#173e2a; background:#fff; }
+.finder-configure-reset { color:#e7f6c2; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; font-weight:700; font-size:13px; }
+/* Keep the total investment visually connected to the complete system. */
+.finder-result-top .finder-system-cost { display:flex; align-items:center; justify-content:space-between; gap:16px; min-width:0; padding:17px 19px; border:1px solid #ffffff2d; border-radius:10px; background:#ffffff10; text-align:left; }
+.finder-result-top .finder-system-cost span,.finder-result-top .finder-system-cost small,.finder-result-top .finder-system-cost strong { display:block; }
+.finder-result-top .finder-system-cost span { color:#c7e7bd; font-size:10px; font-weight:700; letter-spacing:.08em; }
+.finder-result-top .finder-system-cost small { color:#bed8c3; font-size:12px; margin-top:4px; }
+.finder-result-top .finder-system-cost strong { color:#fff; font-size:clamp(20px,2.2vw,26px); line-height:1.2; text-align:right; overflow-wrap:anywhere; }
+@media(max-width:420px) { .finder-result-top .finder-system-cost { align-items:start; flex-direction:column; gap:10px; } .finder-result-top .finder-system-cost strong { text-align:left; } }
+.finder-specs-row { display:flex; align-items:center; gap:12px; }
+.finder-specs-row .finder-specs { flex:1; min-width:0; }
+.finder-configure-icon { display:grid; place-items:center; flex:none; width:38px; height:38px; padding:0; border:1px solid #ffffff65; border-radius:9px; background:#ffffff12; color:#effbe9; cursor:pointer; }
+.finder-configure-icon:hover,.finder-configure-icon[aria-expanded="true"] { background:#ffffff2a; }
+.finder-configure-icon:focus-visible { outline:3px solid #d1f077; outline-offset:3px; }
+.finder-configure[hidden] { display:none; }
+@media(max-width:380px) { .finder-specs-row .finder-specs { grid-template-columns:repeat(3,minmax(0,1fr)); } .finder-specs-row .finder-specs strong { font-size:12px; } }
+.finder-custom-notice { margin-top:14px; padding:16px 20px; border:1px solid #e8d8a6; border-left:4px solid #ca9b30; border-radius:10px; background:#fffaed; color:#59491f; }
+.finder-custom-notice strong { display:block; font-size:14px; }
+.finder-custom-notice p { margin:5px 0 0; font-size:13px; line-height:1.5; }

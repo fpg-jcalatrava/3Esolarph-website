@@ -10,7 +10,7 @@ export type EstimatorPackage = {
 };
 
 export const ESTIMATOR_ASSUMPTIONS = { peakSunHours: 4.3, performanceRatio: 0.75, generationUsedFraction: 0.8, batteryVoltage: 51.2, usableBatteryFraction: 0.9, batteryDischargeEfficiency: 0.9, continuousGridImportWatts: 10 } as const;
-export const EXTRA_BATTERY_PRICE = { min: 130000, max: 140000 } as const;
+export const EXTRA_BATTERY_PRICE = { min: 135000, max: 135000 } as const;
 
 /** Indicative PV size before shading, based on total monthly electricity use. */
 export function recommendedPackage<T extends EstimatorPackage>(bill: number, rate: number, options: T[]) {
