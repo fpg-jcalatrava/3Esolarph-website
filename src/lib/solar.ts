@@ -10,6 +10,7 @@ export type EstimatorPackage = {
 };
 
 export const ESTIMATOR_ASSUMPTIONS = { peakSunHours: 4.3, performanceRatio: 0.75, generationUsedFraction: 0.8, batteryVoltage: 51.2, usableBatteryFraction: 0.9, batteryDischargeEfficiency: 0.9, continuousGridImportWatts: 10 } as const;
+export const EXTRA_BATTERY_PRICE = { min: 130000, max: 140000 } as const;
 
 /** Indicative PV size before shading, based on total monthly electricity use. */
 export function recommendedPackage<T extends EstimatorPackage>(bill: number, rate: number, options: T[]) {
@@ -48,4 +49,19 @@ export function estimatePackage(bill: number, rate: number, daytimePercent: numb
   const monthlySavings = directSavings + batterySavings;
   const estimatedMonthlyBill = Math.max(0, bill - monthlySavings);
   return { monthlyConsumption, dailyConsumption, pvCapacity, dailyGeneration, monthlyGeneration, dailyDaytimeUse, dailyBatteryUse, daytimeUse, batteryUse, nominalBatteryKwh, usableBatteryKwh, directSavings, batterySavings, assumedGridImportKwh, assumedGridImportCost, monthlySavings, estimatedMonthlyBill, annualSavings: monthlySavings * 12 };
+}
+
+/** Optimistic comparison only: charging energy and cost remain unknown. */
+export function estimateExtraBattery(bill: number, rate: number, daytimePercent: number, shadingPercent: number, selected: EstimatorPackage) {
+  const base = estimatePackage(bill, rate, daytimePercent, shadingPercent, selected);
+  const extra = estimatePackage(bill, rate, daytimePercent, shadingPercent, { ...selected, batteries: selected.batteries + 1 });
+  const additionalMonthlySavings = Math.max(0, extra.monthlySavings - base.monthlySavings);
+  const additionalDailyEnergy = Math.max(0, extra.dailyBatteryUse - base.dailyBatteryUse);
+  return {
+    additionalDailyEnergy,
+    additionalMonthlySavings,
+    estimatedMonthlyBill: extra.estimatedMonthlyBill,
+    paybackMinYears: additionalMonthlySavings > 0 ? EXTRA_BATTERY_PRICE.min / (additionalMonthlySavings * 12) : null,
+    paybackMaxYears: additionalMonthlySavings > 0 ? EXTRA_BATTERY_PRICE.max / (additionalMonthlySavings * 12) : null,
+  };
 }

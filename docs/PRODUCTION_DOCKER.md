@@ -4,7 +4,7 @@
 
 ## Pull the published image
 
-The current published image is `fpgjcalatrava/3esolarph-website:release-20261125-105000`, built for **linux/amd64**. Compose defaults to this release tag. Check `uname -m` on the server before use; `x86_64` is compatible. This image must not be used on an ARM server.
+The current published image is `fpgjcalatrava/3esolarph-website:release-20261201-135706`, built for **linux/amd64**. Compose defaults to this release tag. Check `uname -m` on the server before use; `x86_64` is compatible. This image must not be used on an ARM server.
 
 Copy `docker-compose.prod.yml`, `.env.production.example`, and `scripts/production/` to the deployment directory through your reviewed process. After explicit approval for server changes, run from that directory:
 
@@ -44,7 +44,7 @@ To restore, stop traffic and the app, verify the backup and keep the current dat
 docker compose -p 3esolarph-prod -f docker-compose.prod.yml stop app
 # BACKUP_DIR must contain 3esolar.db and uploads.tar from the same backup.
 BACKUP_DIR=/absolute/path/to/backup
-PRODUCTION_IMAGE=fpgjcalatrava/3esolarph-website:release-20261125-105000
+PRODUCTION_IMAGE=fpgjcalatrava/3esolarph-website:release-20261201-135706
 # Verify database before touching production volume.
 docker run --rm -v "$BACKUP_DIR:/backup:ro" --entrypoint node "$PRODUCTION_IMAGE" -e "const D=require('better-sqlite3');let d=new D('/backup/3esolar.db',{readonly:true});if(d.pragma('integrity_check',{simple:true})!=='ok')process.exit(1)"
 docker run --rm -v 3esolarph-prod_prod_database:/data -v 3esolarph-prod_prod_uploads:/uploads -v "$BACKUP_DIR:/backup:ro" --entrypoint sh "$PRODUCTION_IMAGE" -c 'set -eu; cp /backup/3esolar.db /data/3esolar.db.new; chown 1000:1000 /data/3esolar.db.new; mv /data/3esolar.db.new /data/3esolar.db; rm -f /data/3esolar.db-wal /data/3esolar.db-shm; find /uploads -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +; tar -xf /backup/uploads.tar -C /uploads; chown -R 1000:1000 /uploads'
@@ -59,7 +59,7 @@ If a migration is backward-compatible, switch to the recorded previous image tag
 
 `nginx-production-example.conf` is a location snippet for the existing TLS server block. It does not install or change certificates. Review client-IP trust and headers for the actual proxy chain. Do not apply automatically. After explicit authorization and a manual Nginx change, use `sudo nginx -t`, `sudo systemctl reload nginx`, and `curl -I https://3esolarph.com`; restore the saved configuration and reload if validation fails. Do not modify DNS or run Certbot as part of deployment.
 
-A scripted equivalent for the production volume names is `PRODUCTION_IMAGE=fpgjcalatrava/3esolarph-website:release-20261125-105000 scripts/production/restore.sh --confirm-restore /absolute/path/to/backup`. It requires the app to be stopped and verifies the database before replacing data. The operator must independently ensure no other process is using the volumes. The script has not been exercised against a production database.
+A scripted equivalent for the production volume names is `PRODUCTION_IMAGE=fpgjcalatrava/3esolarph-website:release-20261201-135706 scripts/production/restore.sh --confirm-restore /absolute/path/to/backup`. It requires the app to be stopped and verifies the database before replacing data. The operator must independently ensure no other process is using the volumes. The script has not been exercised against a production database.
 
 ## Publishing a later release
 

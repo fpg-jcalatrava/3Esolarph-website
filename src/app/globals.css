@@ -467,6 +467,8 @@ details summary { cursor: pointer; }
 .input-prefix { display:flex; align-items:center; background:#fff; border:1px solid #cbdad0; border-radius:8px; overflow:hidden; }
 .input-prefix>span { padding-left:16px; color:#4d6a58; font-size:18px; }
 .estimator-fields .input-prefix input { border:0; }
+.input-prefix:focus-within { border-color:var(--primary); box-shadow:0 0 0 4px rgb(5 96 58 / 0.14); }
+.estimator-fields .input-prefix input:focus { outline:none; box-shadow:none; }
 .estimator-details { border-top:1px solid #d9e5d8; padding-top:17px; color:#315741; }
 .estimator-details summary { cursor:pointer; font-size:14px; font-weight:700; }
 .estimator-details .field { margin-top:16px; }
@@ -791,3 +793,16 @@ details summary { cursor: pointer; }
 .finder-charge-notice { margin-top:18px; padding:14px 16px; border:1px solid #ead9ac; border-radius:9px; background:#fff9e9; color:#594a27; }
 .finder-charge-notice strong { font-size:13px; }
 .finder-charge-notice p { margin:5px 0 0; font-size:12px; line-height:1.6; }
+.finder-charge-notice ul { list-style:disc; margin:8px 0 8px 18px; padding:0; font-size:12px; line-height:1.6; }
+
+.finder-battery-card { margin-top:14px; border:1px solid #dce9da; border-radius:14px; background:#f7fbf5; padding:clamp(23px,2.5vw,32px); }
+.finder-battery-card h3 { font-size:22px; margin:7px 0 0; }
+.finder-battery-card > p { color:var(--ink-soft); font-size:14px; line-height:1.6; margin:16px 0 0; }
+.finder-battery-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:20px; }
+.finder-battery-stats > div { background:#fff; border:1px solid #e1eae4; border-radius:9px; padding:14px; }
+.finder-battery-stats span,.finder-battery-stats strong,.finder-battery-stats small { display:block; }
+.finder-battery-stats span { color:var(--muted); font-size:12px; }
+.finder-battery-stats strong { color:var(--ink); font-size:16px; margin:5px 0; overflow-wrap:anywhere; }
+.finder-battery-stats small { color:var(--muted); font-size:11px; line-height:1.5; }
+.finder-battery-card .finder-battery-caveat { border-top:1px solid #dce9da; padding-top:14px; font-size:12px; }
+@media(max-width:480px) { .finder-battery-stats { grid-template-columns:1fr; } }

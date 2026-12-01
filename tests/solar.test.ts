@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { estimatePackage, recommendedPackage, type EstimatorPackage } from '../src/lib/solar';
+import { estimatePackage, estimateExtraBattery, recommendedPackage, type EstimatorPackage } from '../src/lib/solar';
 const small: EstimatorPackage = {slug:'small',name:'Small',inverter_kw:6,panels:10,panel_watts:620,batteries:1,battery_ah:314,price_centavos:35000000};
 const larger: EstimatorPackage = {slug:'large',name:'Large',inverter_kw:10,panels:18,panel_watts:620,batteries:1,battery_ah:314,price_centavos:49000000};
 const plus: EstimatorPackage = {...larger,slug:'plus',batteries:2,price_centavos:64500000};
@@ -63,5 +63,20 @@ describe('package-based solar estimate', () => {
   });
   it('shows less generation with shade', () => {
     expect(estimatePackage(12000, 12, 70, 30, small).monthlyGeneration).toBeLessThan(estimatePackage(12000, 12, 70, 0, small).monthlyGeneration);
+  });
+  it('calculates extra battery payback only from additional evening savings', () => {
+    const base = estimatePackage(16000, 16, 20, 10, small);
+    const extra = estimateExtraBattery(16000, 16, 20, 10, small);
+    const withExtra = estimatePackage(16000, 16, 20, 10, { ...small, batteries: 2 });
+    expect(extra.additionalMonthlySavings).toBeCloseTo(withExtra.monthlySavings - base.monthlySavings);
+    expect(extra.paybackMinYears).toBeCloseTo(130000 / (extra.additionalMonthlySavings * 12));
+    expect(extra.paybackMaxYears).toBeCloseTo(140000 / (extra.additionalMonthlySavings * 12));
+    expect(extra.estimatedMonthlyBill).toBeCloseTo(withExtra.estimatedMonthlyBill);
+  });
+  it('does not claim a payback when an extra battery cannot offset evening demand', () => {
+    const result = estimateExtraBattery(1000, 16, 20, 10, small);
+    expect(result.additionalMonthlySavings).toBe(0);
+    expect(result.paybackMinYears).toBeNull();
+    expect(result.paybackMaxYears).toBeNull();
   });
 });
