@@ -2,17 +2,17 @@
 
 **Not ready for public deployment.** Authentication lacks rate limiting, inquiry protection and notification are incomplete, and legal content is placeholder. Review README security gaps and complete them before public use. These instructions do not authorize cutover.
 
-## Pull the published image
+## Production release image
 
-The current published image is `fpgjcalatrava/3esolarph-website:release-20261201-135706`, built for **linux/amd64**. Compose defaults to this release tag. Check `uname -m` on the server before use; `x86_64` is compatible. This image must not be used on an ARM server.
+The current release image is `fpgjcalatrava/3esolarph-website:release-20261201-135706`, built for **linux/amd64**. It was transferred directly to the server; a Docker Hub push failed because the local credentials lacked access. Compose defaults to this release tag. Check `uname -m` on the server before use; `x86_64` is compatible. This image must not be used on an ARM server.
 
 Copy `docker-compose.prod.yml`, `.env.production.example`, and `scripts/production/` to the deployment directory through your reviewed process. After explicit approval for server changes, run from that directory:
 
 ```sh
 cp .env.production.example .env.production
 chmod 600 .env.production
-# For a private repository, run docker login interactively first.
-docker compose -p 3esolarph-prod -f docker-compose.prod.yml pull
+# Load the image archive transferred from the build machine.
+docker load -i /path/to/3esolar-release.tar.gz
 ```
 
 The Compose file uses the release tag by default. To choose a different release, **export** `PRODUCTION_IMAGE` in the shell before running Compose; values in the service's `env_file` do not control Compose interpolation. Use the same image value for migration, startup, backup and rollback. `.env.production` is separate from development. `DATABASE_PATH` is fixed to `/app/data/3esolar.db` by Compose. Sessions are random opaque tokens stored as SHA-256 hashes; a session secret is not used. SMTP, configurable contact/Messenger information, app URL, and image uploads are **not implemented**; adding variables does not enable them. The uploads volume is reserved for future functionality.
