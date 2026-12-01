@@ -9,3 +9,9 @@ coverage
 
 .env.production*
 *.tsbuildinfo
+
+# Keep locally generated documents and previews out of the image context
+output/pdf
+tmp/pdfs
+.DS_Store
+**/.DS_Store

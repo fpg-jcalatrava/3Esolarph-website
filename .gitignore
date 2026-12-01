@@ -10,3 +10,8 @@ coverage
 .env.production
 .env.production.local
 *.tsbuildinfo
+
+# Local document outputs and operating system files
+/output/pdf/
+/tmp/pdfs/
+.DS_Store
