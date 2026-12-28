@@ -1,0 +1,13 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+const m=vi.hoisted(()=>({user:vi.fn(),count:vi.fn(),find:vi.fn(),list:vi.fn(),update:vi.fn(),redirect:vi.fn((path:string)=>{throw new Error(`redirect:${path}`)}),revalidate:vi.fn()}));
+vi.mock('server-only',()=>({}));vi.mock('next/navigation',()=>({redirect:m.redirect}));vi.mock('next/cache',()=>({revalidatePath:m.revalidate}));vi.mock('../../src/server/auth',()=>({currentUser:m.user}));vi.mock('../../src/server/db',()=>({db:{adminNotification:{count:m.count,findUnique:m.find,findMany:m.list,updateMany:m.update}}}));
+import {GET} from '../../src/app/api/notifications/count/route';
+import {GET as unread} from '../../src/app/api/notifications/unread/route';
+import {openNotification,markAllNotificationsRead} from '../../src/app/notifications/actions';
+beforeEach(()=>{vi.clearAllMocks();m.user.mockResolvedValue({role:'ADMIN',email:'admin@example.com'});m.update.mockResolvedValue({count:1})});
+describe('admin notifications',()=>{
+ it('does not expose counts, previews or marking actions to agents',async()=>{m.user.mockResolvedValue({role:'AGENT'});expect((await GET()).status).toBe(401);expect((await unread()).status).toBe(401);await expect(markAllNotificationsRead()).rejects.toThrow('Unauthorized');expect(m.count).not.toHaveBeenCalled();expect(m.list).not.toHaveBeenCalled();expect(m.update).not.toHaveBeenCalled()});
+ it('counts unread notifications for admins',async()=>{m.count.mockResolvedValue(3);const result=await GET();expect(await result.json()).toEqual({count:3});expect(m.count).toHaveBeenCalledWith({where:{readAt:null}})});
+ it('marks a review notification read before opening its review',async()=>{m.find.mockResolvedValue({kind:'PROPOSAL_REVIEW',reviewId:'review-1'});const f=new FormData();f.set('id','notification-1');await expect(openNotification(f)).rejects.toThrow('redirect:/reviews/review-1');expect(m.update).toHaveBeenCalledWith({where:{id:'notification-1',readAt:null},data:{readAt:expect.any(Date)}})});
+ it('returns a bounded unread preview without marking items read',async()=>{m.count.mockResolvedValue(1);m.list.mockResolvedValue([{id:'n1',kind:'ECOMMERCE_REQUEST',createdAt:new Date('2026-12-19T00:00:00Z'),project:{reference:'P1',customer:{name:'Sample'}},review:null}]);const response=await unread();expect(await response.json()).toEqual({count:1,notifications:[{id:'n1',kind:'ECOMMERCE_REQUEST',createdAt:'2026-12-19T00:00:00.000Z',customer:'Sample',reference:'P1'}]});expect(m.list).toHaveBeenCalledWith(expect.objectContaining({where:{readAt:null},take:5}));expect(m.update).not.toHaveBeenCalled()});
+});

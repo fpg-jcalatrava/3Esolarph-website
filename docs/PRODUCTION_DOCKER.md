@@ -32,7 +32,6 @@ docker exec 3esolarph-prod-app node -e "fetch('http://127.0.0.1:3000/api/health'
 
 The first migration creates a version ledger and the existing baseline tables with `IF NOT EXISTS`, verifies expected columns, and runs transactionally. It preserves existing rows. It does not convert incompatible schemas and fails on missing expected columns or changed migration checksums. The application still has its original startup schema creation and seed behavior; migrate an existing database only after a verified backup. Future schema changes need reviewed, forward-only versioned SQL and a compatibility plan. This is not a complete Drizzle migration system.
 
-For first-admin provisioning, with the application stopped and after migration, use an interactive shell with a unique password supplied via a protected environment (avoid shell history), then run `docker compose -p 3esolarph-prod -f docker-compose.prod.yml run --rm --no-deps -e ADMIN_PASSWORD --entrypoint node app /app/scripts/production/create-admin.cjs`. The script prompts for the email and refuses to create a second administrator. Clear the environment variable afterwards.
 
 ## Backup and restore
 

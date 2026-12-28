@@ -1,0 +1,21 @@
+import {beforeEach,describe,it,expect,vi} from 'vitest';
+import master from '../../references/v2.1.7/3ES_Master_Data.json';
+import {sixKwReference} from '../../src/lib/six-kw-reference';
+import {masterId} from '../../src/lib/itemized-master';
+import {commercialDefaults} from '../../src/lib/commercial-input';
+const mocks=vi.hoisted(()=>({user:vi.fn(),open:vi.fn(),catalog:vi.fn(),layout:vi.fn(),transaction:vi.fn(),create:vi.fn(),customer:vi.fn(),audit:vi.fn()}));
+vi.mock('server-only',()=>({}));
+vi.mock('../../src/server/auth',()=>({currentUser:mocks.user,authenticated:vi.fn(),openPlanner:mocks.open,plannerProtectedFields:['packageKey','inverter','batteryId','panels','batteries','rows','strings','itemized','markupMode','markupValue','contingency','extra','discount','vat','roundTo','minimumTotal','issuedAt']}));
+vi.mock('../../src/server/catalog',()=>({getCatalog:mocks.catalog,jsonSafe:(value:unknown)=>JSON.parse(JSON.stringify(value,(_key,v)=>typeof v==='bigint'?v.toString():v))}));
+vi.mock('../../src/server/db',()=>({db:{packageTemplate:{findUnique:mocks.layout},$transaction:mocks.transaction}}));
+vi.mock('next/navigation',()=>({redirect:(url:string)=>{throw new Error(`REDIRECT ${url}`)}}));
+import {saveProject} from '../../src/app/projects/actions';
+const defaults=Object.fromEntries(sixKwReference.map(item=>[item.id,{masterId:masterId(item.id),qty:item.qty}]));
+const catalog={...master,itemizedDefaults:defaults,packageDefaults:{'6':defaults},prices:[...master.prices,...sixKwReference.map(item=>({id:masterId(item.id),price:Number(item.price),status:'Estimated'})),{id:'battery_deye_se_f16',price:118000,status:'Estimated'}]};
+const protectedData={...commercialDefaults,flow:'agent_calculator',owner:'agent-1',issuedAt:'',packageKey:'6',inverter:'inv6',batteryId:'',panels:'10',rows:'2',strings:'2',batteries:'1',itemized:JSON.stringify(sixKwReference.map(row=>({id:row.id,qty:'0',price:'0'})))};
+const makeForm=()=>{const form=new FormData();for(const [k,v] of Object.entries({intent:'agent_quote',plannerToken:'sealed',name:'Test',customer:'Client',site:'Site',email:'client@example.com'}))form.set(k,v);return form};
+beforeEach(()=>{vi.clearAllMocks();mocks.user.mockResolvedValue({id:'agent-1',role:'AGENT',email:'agent@example.com'});mocks.open.mockReturnValue({...protectedData,issuedAt:String(Date.now())});mocks.catalog.mockResolvedValue(catalog);mocks.layout.mockResolvedValue({data:{strings:2}});mocks.customer.mockResolvedValue({id:'customer'});mocks.create.mockResolvedValue({id:'project',reference:'PRJ'});mocks.transaction.mockImplementation(async(fn)=>fn({customer:{create:mocks.customer},project:{create:mocks.create},auditLog:{create:mocks.audit}}));});
+describe('agent project save access',()=>{
+ it('recalculates materials from package defaults even when an earlier sealed token has changed rows',async()=>{await expect(saveProject(makeForm())).rejects.toThrow('REDIRECT /solar-planner/quote/project');const snapshot=mocks.create.mock.calls[0][0].data.revisions.create.snapshot;expect(snapshot.input.itemized.find((row:{id:string})=>row.id==='sixkw_labor').qty).toBe(defaults.sixkw_labor.qty);expect(snapshot.input.itemized.find((row:{id:string})=>row.id==='sixkw_rail').qty).toBe('12');});
+ it('rejects another agent’s estimate before saving',async()=>{mocks.open.mockReturnValue({...protectedData,owner:'someone-else',issuedAt:String(Date.now())});await expect(saveProject(makeForm())).rejects.toThrow('unavailable');expect(mocks.transaction).not.toHaveBeenCalled();});
+});

@@ -1,0 +1,14 @@
+**
+!3es-solar-costing
+!3es-solar-costing/**
+!shared
+!shared/**
+**/node_modules
+**/.next
+**/.next-*
+**/.env*
+**/.git
+**/*.tsbuildinfo
+**/tmp
+**/__pycache__
+**/.DS_Store

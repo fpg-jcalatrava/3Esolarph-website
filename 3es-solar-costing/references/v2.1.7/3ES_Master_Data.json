@@ -1,0 +1,886 @@
+{
+  "version": 2.1,
+  "components": [
+    {
+      "id": "inv0",
+      "category": "Inverters",
+      "name": "GW1500-XS-30",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 1.5,
+      "type": "Grid-tied",
+      "warranty": 5
+    },
+    {
+      "id": "inv1",
+      "category": "Inverters",
+      "name": "GW3000-XS-30",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 3,
+      "type": "Grid-tied",
+      "warranty": 5
+    },
+    {
+      "id": "inv2",
+      "category": "Inverters",
+      "name": "GW6000-DNS-30",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 6,
+      "type": "Grid-tied",
+      "warranty": 5
+    },
+    {
+      "id": "inv3",
+      "category": "Inverters",
+      "name": "GW10K-MS-G30",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 10,
+      "type": "Grid-tied",
+      "warranty": 5
+    },
+    {
+      "id": "inv4",
+      "category": "Inverters",
+      "name": "GW10K-MS-G40",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 10,
+      "type": "Grid-tied",
+      "warranty": 5
+    },
+    {
+      "id": "inv5",
+      "category": "Inverters",
+      "name": "Deye 16 kW (model pending)",
+      "brand": "Deye",
+      "unit": "pc",
+      "kw": 16,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv6",
+      "category": "Inverters",
+      "name": "Deye 6 kW (model pending)",
+      "brand": "Deye",
+      "unit": "pc",
+      "kw": 6,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv7",
+      "category": "Inverters",
+      "name": "Deye 8 kW (model pending)",
+      "brand": "Deye",
+      "unit": "pc",
+      "kw": 8,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv8",
+      "category": "Inverters",
+      "name": "Deye 10 kW (model pending)",
+      "brand": "Deye",
+      "unit": "pc",
+      "kw": 10,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv9",
+      "category": "Inverters",
+      "name": "Deye 12 kW (model pending)",
+      "brand": "Deye",
+      "unit": "pc",
+      "kw": 12,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "panel",
+      "category": "Solar_Panels",
+      "name": "Solar panel 620 W",
+      "unit": "pc",
+      "brand": "",
+      "watts": 620,
+      "width": 1134
+    },
+    {
+      "id": "battery",
+      "category": "Batteries",
+      "name": "Battery 314 Ah / 51.2 V",
+      "unit": "pc",
+      "brand": "",
+      "ah": 314,
+      "voltage": 51.2
+    },
+    {
+      "id": "r24",
+      "category": "Mounting_Hardware",
+      "name": "Rail 2.4 m",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "r48",
+      "category": "Mounting_Hardware",
+      "name": "Rail 4.8 m",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "foot",
+      "category": "Mounting_Hardware",
+      "name": "L-foot",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "mid",
+      "category": "Mounting_Hardware",
+      "name": "Mid clamp",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "end",
+      "category": "Mounting_Hardware",
+      "name": "End clamp",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "splice",
+      "category": "Mounting_Hardware",
+      "name": "Splicer",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "mccb",
+      "category": "Electrical_Protection",
+      "name": "DC MCCB",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "ac",
+      "category": "Electrical_Protection",
+      "name": "AC MCB",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "dc",
+      "category": "Electrical_Protection",
+      "name": "DC MCB",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "aspd",
+      "category": "Electrical_Protection",
+      "name": "AC SPD",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "dspd",
+      "category": "Electrical_Protection",
+      "name": "DC SPD",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "ats",
+      "category": "Electrical_Protection",
+      "name": "ATS/MTS",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "pvwire",
+      "category": "Cables",
+      "name": "PV cable",
+      "unit": "lot",
+      "brand": ""
+    },
+    {
+      "id": "conduit",
+      "category": "Conduits",
+      "name": "HDPE conduit",
+      "unit": "lot",
+      "brand": ""
+    },
+    {
+      "id": "acwire",
+      "category": "Cables",
+      "name": "AC wires",
+      "unit": "lot",
+      "brand": ""
+    },
+    {
+      "id": "bw",
+      "category": "Cables",
+      "name": "Battery wires",
+      "unit": "pc",
+      "brand": ""
+    },
+    {
+      "id": "enc",
+      "category": "Enclosures",
+      "name": "Metal enclosure and gutters",
+      "unit": "lot",
+      "brand": ""
+    },
+    {
+      "id": "labor",
+      "category": "Labor_Services",
+      "name": "Labor & manpower",
+      "unit": "lot",
+      "brand": ""
+    },
+    {
+      "id": "meter",
+      "category": "Accessories",
+      "name": "Export control / meter",
+      "unit": "set",
+      "brand": ""
+    },
+    {
+      "id": "ez",
+      "category": "Accessories",
+      "name": "EzLink / parallel accessories",
+      "unit": "set",
+      "brand": ""
+    },
+    {
+      "id": "inv10",
+      "category": "Inverters",
+      "name": "S6-EH1P6KL-PLUS",
+      "brand": "Solis",
+      "unit": "pc",
+      "kw": 6,
+      "type": "Hybrid",
+      "warranty": 5
+    },
+    {
+      "id": "inv11",
+      "category": "Inverters",
+      "name": "S6-EH1P8KL-PLUS",
+      "brand": "Solis",
+      "unit": "pc",
+      "kw": 8,
+      "type": "Hybrid",
+      "warranty": 5
+    },
+    {
+      "id": "inv12",
+      "category": "Inverters",
+      "name": "S6-EH1P10KL-PLUS",
+      "brand": "Solis",
+      "unit": "pc",
+      "kw": 10,
+      "type": "Hybrid",
+      "warranty": 5
+    },
+    {
+      "id": "inv13",
+      "category": "Inverters",
+      "name": "S6-EH1P12K03-NV-YD-L",
+      "brand": "Solis",
+      "unit": "pc",
+      "kw": 12,
+      "type": "Hybrid",
+      "warranty": 5
+    },
+    {
+      "id": "inv14",
+      "category": "Inverters",
+      "name": "S6-EH1P16K03-NV-YD-L",
+      "brand": "Solis",
+      "unit": "pc",
+      "kw": 16,
+      "type": "Hybrid",
+      "warranty": 5
+    },
+    {
+      "id": "inv15",
+      "category": "Inverters",
+      "name": "GW3000-ES-20",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 3,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv16",
+      "category": "Inverters",
+      "name": "GW6000-ES-C10",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 6,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv17",
+      "category": "Inverters",
+      "name": "GW8000-ES-C10",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 8,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv18",
+      "category": "Inverters",
+      "name": "GW10K-ES-C10",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 10,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "inv19",
+      "category": "Inverters",
+      "name": "GW12K-ES-C10",
+      "brand": "GoodWe",
+      "unit": "pc",
+      "kw": 12,
+      "type": "Hybrid",
+      "warranty": null
+    },
+    {
+      "id": "battery_gw",
+      "category": "Batteries",
+      "name": "GW16.1-BAT-LV-G10",
+      "unit": "pc",
+      "brand": "GoodWe",
+      "ah": null,
+      "voltage": null,
+      "kwh": 16.1
+    },
+    {
+      "id": "other_acc",
+      "category": "Installation_Accessories",
+      "name": "Other Accessories",
+      "unit": "lot",
+      "brand": ""
+    }
+  ],
+  "prices": [
+    {
+      "id": "inv0",
+      "price": 16000,
+      "status": "Default",
+      "source": "Supplier image",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv1",
+      "price": 19000,
+      "status": "Default",
+      "source": "Supplier image",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv2",
+      "price": 25000,
+      "status": "Default",
+      "source": "Supplier image",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv3",
+      "price": 40000,
+      "status": "Default",
+      "source": "Supplier image",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv4",
+      "price": 42000,
+      "status": "Default",
+      "source": "Supplier image",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv5",
+      "price": 125000,
+      "status": "Default",
+      "source": "User price",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv6",
+      "price": 44000,
+      "status": "Default",
+      "source": "Hybrid workbook",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv7",
+      "price": 61000,
+      "status": "Default",
+      "source": "Hybrid workbook",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv8",
+      "price": 79000,
+      "status": "Default",
+      "source": "Hybrid workbook",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv9",
+      "price": 88000,
+      "status": "Default",
+      "source": "Hybrid workbook",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "panel",
+      "price": 7000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "battery",
+      "price": 118000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "r24",
+      "price": 550,
+      "status": "Estimated",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "r48",
+      "price": 1100,
+      "status": "Estimated",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "foot",
+      "price": 75,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "mid",
+      "price": 45,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "end",
+      "price": 45,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "splice",
+      "price": 75,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "mccb",
+      "price": 1750,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "ac",
+      "price": 900,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "dc",
+      "price": 900,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "aspd",
+      "price": 750,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "dspd",
+      "price": 750,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "ats",
+      "price": 3000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "pvwire",
+      "price": 6000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "conduit",
+      "price": 5000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "acwire",
+      "price": 5000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "bw",
+      "price": 4000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "enc",
+      "price": 6000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "labor",
+      "price": 10000,
+      "status": "Default",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "meter",
+      "price": null,
+      "status": "Pending",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "ez",
+      "price": null,
+      "status": "Pending",
+      "source": "Existing master pricing",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv10",
+      "price": 43000,
+      "status": "Default",
+      "source": "DevSolutions CAVITE WAREHOUSE - Retail Pricing PUBLIC.xlsx / SOLAR MATERIALS row 26; public retail reference; VAT unconfirmed",
+      "supplier": "DevSolutions - Cavite Warehouse"
+    },
+    {
+      "id": "inv11",
+      "price": 62000,
+      "status": "Default",
+      "source": "DevSolutions CAVITE WAREHOUSE - Retail Pricing PUBLIC.xlsx / SOLAR MATERIALS row 27; public retail reference; VAT unconfirmed",
+      "supplier": "DevSolutions - Cavite Warehouse"
+    },
+    {
+      "id": "inv12",
+      "price": 72000,
+      "status": "Default",
+      "source": "DevSolutions CAVITE WAREHOUSE - Retail Pricing PUBLIC.xlsx / SOLAR MATERIALS row 28; public retail reference; VAT unconfirmed",
+      "supplier": "DevSolutions - Cavite Warehouse"
+    },
+    {
+      "id": "inv13",
+      "price": 84000,
+      "status": "Default",
+      "source": "DevSolutions CAVITE WAREHOUSE - Retail Pricing PUBLIC.xlsx / SOLAR MATERIALS row 29; public retail reference; VAT unconfirmed",
+      "supplier": "DevSolutions - Cavite Warehouse"
+    },
+    {
+      "id": "inv14",
+      "price": 115000,
+      "status": "Default",
+      "source": "DevSolutions CAVITE WAREHOUSE - Retail Pricing PUBLIC.xlsx / SOLAR MATERIALS row 30; public retail reference; VAT unconfirmed",
+      "supplier": "DevSolutions - Cavite Warehouse"
+    },
+    {
+      "id": "inv15",
+      "price": 35000,
+      "status": "Default",
+      "source": "User supplied GoodWe installer price image; VAT and warranty unconfirmed",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv16",
+      "price": 40000,
+      "status": "Default",
+      "source": "User supplied GoodWe installer price image; VAT and warranty unconfirmed",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv17",
+      "price": 58000,
+      "status": "Default",
+      "source": "User supplied GoodWe installer price image; VAT and warranty unconfirmed",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv18",
+      "price": 65000,
+      "status": "Default",
+      "source": "User supplied GoodWe installer price image; VAT and warranty unconfirmed",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "inv19",
+      "price": 75000,
+      "status": "Default",
+      "source": "User supplied GoodWe installer price image; VAT and warranty unconfirmed",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "battery_gw",
+      "price": 120000,
+      "status": "Default",
+      "source": "User confirmed price; nominal energy inferred from model designation; specifications pending",
+      "supplier": "Unspecified"
+    },
+    {
+      "id": "other_acc",
+      "price": 3000,
+      "status": "Estimated",
+      "source": "User approved 6 kW internal budget; not supplier quotation",
+      "supplier": "Unspecified"
+    }
+  ],
+  "templates": [
+    {
+      "id": "inv0",
+      "panels": 4,
+      "rows": 1,
+      "strings": 1,
+      "batteries": 0
+    },
+    {
+      "id": "inv1",
+      "panels": 7,
+      "rows": 1,
+      "strings": 1,
+      "batteries": 0
+    },
+    {
+      "id": "inv2",
+      "panels": 13,
+      "rows": 2,
+      "strings": 2,
+      "batteries": 0
+    },
+    {
+      "id": "inv3",
+      "panels": 24,
+      "rows": 3,
+      "strings": 3,
+      "batteries": 0
+    },
+    {
+      "id": "inv4",
+      "panels": 24,
+      "rows": 3,
+      "strings": 3,
+      "batteries": 0
+    },
+    {
+      "id": "inv5",
+      "panels": 36,
+      "rows": 3,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv6",
+      "panels": 10,
+      "rows": 2,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv7",
+      "panels": 14,
+      "rows": 2,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv8",
+      "panels": 18,
+      "rows": 3,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv9",
+      "panels": 24,
+      "rows": 4,
+      "strings": null,
+      "batteries": 2
+    },
+    {
+      "id": "inv10",
+      "panels": 10,
+      "rows": 2,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv11",
+      "panels": 14,
+      "rows": 2,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv12",
+      "panels": 18,
+      "rows": 3,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv13",
+      "panels": 24,
+      "rows": 4,
+      "strings": null,
+      "batteries": 2
+    },
+    {
+      "id": "inv14",
+      "panels": 36,
+      "rows": 3,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv15",
+      "panels": 7,
+      "rows": 1,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv16",
+      "panels": 10,
+      "rows": 2,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv17",
+      "panels": 14,
+      "rows": 2,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv18",
+      "panels": 18,
+      "rows": 3,
+      "strings": null,
+      "batteries": 1
+    },
+    {
+      "id": "inv19",
+      "panels": 24,
+      "rows": 4,
+      "strings": null,
+      "batteries": 2
+    }
+  ],
+  "rules": {
+    "gap": 20,
+    "endAllowance": 100,
+    "spacing": 1.2,
+    "acMcb": 2,
+    "acSpd": 2,
+    "dcMcb": 1,
+    "dcSpd": 1,
+    "railMode": "short",
+    "markup": 25,
+    "round": 5000,
+    "vat": 0,
+    "cont": 0,
+    "markupMode": "percent",
+    "batteryBrandPolicy": "same_as_hybrid_inverter",
+    "batteryAlternativeApprovalRequired": true,
+    "batteryCompatibilityRequired": true,
+    "batteryPreferredAh": 314,
+    "batteryPreferredVoltage": 51.2,
+    "batteryPriceIsBudgetReference": true,
+    "supplierRFQExcludeCategories": [
+      "Labor_Services"
+    ],
+    "supplierRFQExcludeZeroQuantity": true,
+    "supplierRFQExcludeInternalPrices": true,
+    "installationCostMode": "cumulative_capacity_tier",
+    "installationTierRate": 0.3,
+    "installationTiers": [
+      6,
+      8,
+      10,
+      12,
+      16
+    ],
+    "installationTierCategories": [
+      "Electrical_Protection",
+      "Cables",
+      "Conduits",
+      "Enclosures",
+      "Labor_Services",
+      "Installation_Accessories"
+    ],
+    "installationTierRounding": "ceil_whole_peso",
+    "installationMultiInverterPolicy": "sum per-inverter lot budgets; highest selected inverter tier for shared protection and battery-wire unit budgets; manual overrides for actual allocation",
+    "installationTierOutOfRange": "up to 6 kW uses baseline; intermediate capacities use next tier; above 16 kW uses highest tier with review warning",
+    "batteryBrandDefaults": {
+      "GoodWe": "battery_gw",
+      "Deye": "battery",
+      "Solis": "battery"
+    },
+    "mixedBatteryPolicy": "Separate reviewed estimates for mixed hybrid brands; no combined automatic battery price or export.",
+    "otherAccessoriesPolicy": "One combined project lot; budget sums one tier-priced lot per inverter; quantity and unit cost overrides allowed; include in supplier RFQ."
+  },
+  "release": "2.1.7"
+}

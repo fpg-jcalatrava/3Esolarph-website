@@ -1,0 +1,22 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+import * as React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+vi.stubGlobal('React',React);
+const m=vi.hoisted(()=>({user:vi.fn(),project:vi.fn(),inverter:vi.fn(),transaction:vi.fn(),quotation:vi.fn(),audit:vi.fn()}));
+vi.mock('server-only',()=>({}));
+vi.mock('../../src/server/auth',()=>({currentUser:m.user}));
+vi.mock('../../src/server/db',()=>({db:{project:{findUniqueOrThrow:m.project},component:{findUnique:m.inverter},$transaction:m.transaction}}));
+vi.mock('next/navigation',()=>({redirect:(path:string)=>{throw new Error(`REDIRECT:${path}`)}}));
+import {BatteryReviewFields} from '../../src/components/battery-review-fields';
+import {approveCosting} from '../../src/app/projects/[id]/approve/actions';
+const snapshot={input:{batteryId:'b1',groups:[{componentId:'inv10',quantity:1,batteries:1}],panels:10,strings:2},calculation:{lines:[{id:'sixkw_inverter',name:'Solis - 6 kW - S6-EH1P6K'}],missing:[],financials:{total:'35000000'}}};
+const project={id:'p1',status:'DRAFT',createdById:'agent1',site:'Cavite',customer:{name:'Client'},revisions:[{id:'r1',number:1,state:'DRAFT',snapshot}]};
+function input(){const f=new FormData();for(const [k,v] of Object.entries({source:'planner',projectId:'p1',revision:'1',inverterModel:'S6-EH1P6K',batteryModel:'PowerBrick SC',batteryBrand:'Dyness',batteryAh:'314',batteryVoltage:'51.2',payment:'50',inverterWarranty:'10 years',batteryWarranty:'10 years',panelWarranty:'15 years',workmanshipWarranty:'2 years',taxNote:'VAT treatment subject to confirmation',technical:'on',commercial:'on'}))f.set(k,v);return f}
+beforeEach(()=>{vi.clearAllMocks();m.user.mockResolvedValue({id:'agent1',role:'AGENT',email:'agent@example.com'});m.project.mockResolvedValue(project);m.inverter.mockImplementation(({where}:{where:{id:string}})=>Promise.resolve(where.id==='b1'?{brand:'Dyness',details:{model:'PowerBrick SC',ah:314,voltage:51.2}}:{details:{brand:'Solis',kw:6,type:'Hybrid'}}));m.quotation.mockResolvedValue({id:'q1'});m.transaction.mockImplementation(async fn=>fn({project:{findUniqueOrThrow:m.project},quotation:{create:m.quotation},auditLog:{create:m.audit}}));});
+describe('agent proposal review',()=>{
+ it('hides the battery-brand approval checkbox for agents while preserving it for admin',()=>{const props={inverterBrand:'Solis',initialBrand:'Dyness',initialModel:'PowerBrick SC',initialAh:314,initialVoltage:51.2};const agent=renderToStaticMarkup(React.createElement(BatteryReviewFields,{...props,requireBrandApproval:false}));const admin=renderToStaticMarkup(React.createElement(BatteryReviewFields,props));expect(agent).not.toContain('alternativeApproval');expect(admin).toContain('alternativeApproval');});
+ it('lets the owning agent create an initial proposal without the checkbox',async()=>{await expect(approveCosting(input())).rejects.toThrow('REDIRECT:/quotations/q1?source=planner');expect(m.quotation).toHaveBeenCalledOnce();const document=m.quotation.mock.calls[0][0].data.document;expect(document.inverters[0].model).toBe('S6-EH1P6K');expect(document.battery_model).toBe('Dyness PowerBrick SC');});
+ it('continues to enforce ownership and the admin confirmation',async()=>{m.user.mockResolvedValue({id:'other',role:'AGENT',email:'other@example.com'});await expect(approveCosting(input())).rejects.toThrow('Unauthorized');m.user.mockResolvedValue({id:'admin',role:'ADMIN',email:'admin@example.com'});await expect(approveCosting(input())).rejects.toThrow('Alternative battery brands require explicit approval');});
+ it('ignores agent-supplied changes to read-only proposal fields',async()=>{const f=input();f.set('inverterModel','TAMPERED');f.set('batteryBrand','Other');f.set('payment','5');f.set('inverterWarranty','2 years');await expect(approveCosting(f)).rejects.toThrow('REDIRECT:');const doc=m.quotation.mock.calls[0][0].data.document;expect(doc.inverters[0].model).toBe('S6-EH1P6K');expect(doc.battery_model).toBe('Dyness PowerBrick SC');expect(doc.payment_percent).toBe(50);expect(doc.warranties.Inverter).toBe('10 years');});
+ it('creates an agent proposal when disabled fields are omitted by the browser',async()=>{const f=new FormData();f.set('source','planner');f.set('projectId','p1');f.set('revision','1');await expect(approveCosting(f)).rejects.toThrow('REDIRECT:/quotations/q1?source=planner');expect(m.quotation).toHaveBeenCalledOnce();});
+});

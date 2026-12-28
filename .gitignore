@@ -1,6 +1,7 @@
 node_modules
 .next
 .env
+.env.local
 *.db*
 data
 coverage
@@ -14,4 +15,12 @@ coverage
 # Local document outputs and operating system files
 /output/pdf/
 /tmp/pdfs/
+/private/
 .DS_Store
+
+# Generated media, temporary customer files and Python bytecode
+/output/
+/tmp/
+/3es-solar-costing/tmp/
+**/__pycache__/
+*.pyc

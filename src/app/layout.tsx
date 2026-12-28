@@ -1,4 +1,4 @@
-import type {Metadata, Viewport} from 'next'; import './globals.css'; import {Header} from '@/components/header'; import {Footer} from '@/components/layout';
+import type {Metadata, Viewport} from 'next'; import {MessageCircle} from 'lucide-react'; import './globals.css'; import {Header} from '@/components/header'; import {Footer} from '@/components/layout'; import {MetaPixel} from '@/components/meta-pixel';
 export const metadata:Metadata={metadataBase:new URL('https://3esolarph.com'),title:{default:'3Es Solar Energy Solutions and Services',template:'%s | 3Es Solar'},description:'Thoughtful solar installations, hybrid systems and energy storage solutions in the Philippines.'};
 export const viewport:Viewport={themeColor:'#05603a'};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main>{children}</main><Footer/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main>{children}</main><Footer/><a className="messenger-float" href="https://m.me/61597774800681" target="_blank" rel="noopener noreferrer" aria-label="Message 3Es Solar on Facebook (opens in a new tab)"><MessageCircle size={21} aria-hidden="true"/><span>Message us</span></a><MetaPixel/></body></html>}

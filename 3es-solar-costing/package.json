@@ -1,0 +1,42 @@
+{
+  "name": "3es-solar-costing",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3100",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3100",
+    "test": "vitest run tests",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx prisma/seed.ts && tsx prisma/seed-6kw.ts && tsx prisma/seed-deye-reference.ts && tsx prisma/apply-deye-6kw-model.ts && tsx prisma/seed-deye-battery.ts && tsx prisma/seed-sixkw-brands.ts && tsx prisma/seed-sungrow-battery.ts && tsx prisma/seed-dyness-pylontech.ts && tsx prisma/seed-battery-price-list.ts && tsx prisma/consolidate-powerbrick-sc.ts && tsx prisma/consolidate-pylontech.ts && tsx prisma/apply-solis-price-list.ts && tsx prisma/apply-deye-price-list.ts && tsx prisma/transfer-reviewed-prices.ts && tsx prisma/seed-ac-wire-sizes.ts && tsx prisma/seed-dc-wire-sizes.ts && tsx prisma/seed-ac-breaker-options.ts && tsx prisma/seed-dc-mccb-options.ts && tsx prisma/seed-battery-wire-sizes.ts && tsx prisma/seed-dc-mcb-spd.ts && tsx prisma/seed-goodwe-battery-specs.ts",
+    "db:seed-6kw": "tsx prisma/seed-6kw.ts",
+    "db:seed-deye": "tsx prisma/seed-deye-reference.ts && tsx prisma/apply-deye-6kw-model.ts && tsx prisma/seed-deye-battery.ts && tsx prisma/seed-sixkw-brands.ts",
+    "db:seed-ac-wire-sizes": "tsx prisma/seed-ac-wire-sizes.ts",
+    "db:seed-dc-wire-sizes": "tsx prisma/seed-dc-wire-sizes.ts",
+    "db:seed-ac-breaker-options": "tsx prisma/seed-ac-breaker-options.ts",
+    "db:seed-dc-mccb-options": "tsx prisma/seed-dc-mccb-options.ts",
+    "db:seed-battery-wire-sizes": "tsx prisma/seed-battery-wire-sizes.ts",
+    "db:seed-dc-mcb-spd": "tsx prisma/seed-dc-mcb-spd.ts",
+    "db:seed-goodwe-battery-specs": "tsx prisma/seed-goodwe-battery-specs.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcryptjs": "^3.0.0",
+    "exceljs": "^4.4.0",
+    "next": "15.5.29",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prisma": "^6.19.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

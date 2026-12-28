@@ -13,7 +13,6 @@ npm run dev
 
 The SQLite database defaults to `./data/3esolar.db`; set `DATABASE_PATH` to change it. Five package records are inserted when the package table is empty. Prices are stored as integer centavos. No administrator is seeded.
 
-For local development only, provision the first administrator with a unique password of at least 14 characters using `ADMIN_PASSWORD` in the environment, then run `npm run admin:create`. The script reads an email interactively. Avoid putting credentials in shell history or source control.
 
 ## Run locally with Docker Compose
 
@@ -53,7 +52,7 @@ The production Compose file defaults to the version-tagged AMD64 image on Docker
 
 ## Implemented so far
 
-Public informational pages, database-backed package list and details, a simplified estimator, an inquiry form that saves to SQLite, session-based administrator login, package price editing, inquiry viewing and status updates, and a health endpoint. Contact details are intentionally absent because none were supplied.
+Public informational pages, database-backed package list and details, a simplified estimator, an inquiry form that saves to SQLite, and a health endpoint. Contact details are intentionally absent because none were supplied.
 
 ## Known critical gaps
 

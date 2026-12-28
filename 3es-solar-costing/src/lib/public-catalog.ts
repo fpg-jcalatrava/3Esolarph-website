@@ -1,0 +1,4 @@
+import {z} from 'zod';
+export const publicPackageSchema=z.object({key:z.enum(['6','8','10','10plus','12','12plus','16','18']),slug:z.string().regex(/^[a-z0-9-]+$/).max(80),name:z.string().min(1).max(100),inverterKw:z.number().positive().max(1000),panels:z.number().int().positive().max(1000),panelWatts:z.number().int().positive().max(10000),batteries:z.number().int().min(0).max(100),batteryAh:z.number().positive().nullable(),batteryKwh:z.number().positive().nullable(),sameBrand:z.boolean(),priceCentavos:z.number().int().positive().safe()}).strict();
+export const publicCatalogSchema=z.object({schemaVersion:z.literal(1),revision:z.string().uuid(),publishedAt:z.string().datetime(),packages:z.array(publicPackageSchema).max(8)}).strict().refine(value=>new Set(value.packages.map(p=>p.key)).size===value.packages.length&&new Set(value.packages.map(p=>p.slug)).size===value.packages.length,'Duplicate packages');
+export type PublicCatalog=z.infer<typeof publicCatalogSchema>;

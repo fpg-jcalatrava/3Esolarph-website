@@ -1,0 +1,2 @@
+import {z} from 'zod';
+export const systemSchema=z.object({inverter:z.string().min(1).max(100),packageKey:z.enum(['6','8','10','10plus','12','12plus','16','18']).optional(),batteryId:z.string().max(100).optional(),panels:z.coerce.number().int().min(1).max(1000),rows:z.coerce.number().int().min(1).max(1000),strings:z.coerce.number().int().min(1).max(1000),batteries:z.coerce.number().int().min(0).max(100)});

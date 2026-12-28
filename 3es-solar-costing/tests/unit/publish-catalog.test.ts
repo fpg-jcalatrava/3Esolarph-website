@@ -1,0 +1,15 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+const m=vi.hoisted(()=>({user:vi.fn(),preview:vi.fn(),find:vi.fn(),upsert:vi.fn(),audit:vi.fn(),lookup:vi.fn(),redirect:vi.fn((path:string)=>{throw new Error(`redirect:${path}`)})}));
+vi.mock('server-only',()=>({}));vi.mock('../../src/server/auth',()=>({currentUser:m.user}));vi.mock('../../src/server/public-catalog',()=>({getPublicOfferPreview:m.preview}));vi.mock('next/cache',()=>({revalidatePath:vi.fn()}));vi.mock('next/navigation',()=>({redirect:m.redirect}));
+vi.mock('../../src/server/db',()=>({db:{auditLog:{findFirst:m.lookup},$transaction:async(fn:(tx:unknown)=>unknown)=>fn({packageTemplate:{findUnique:m.find,upsert:m.upsert},auditLog:{create:m.audit}})}}));
+import {publishCatalog,restoreCatalog} from '../../src/app/publishing/actions';
+const revision='98a614b6-c234-4a7d-bcd2-9820a3aa4e11',hash='a'.repeat(64),offer={key:'6',slug:'6kw-hybrid',name:'6 kW Hybrid',inverterKw:6,panels:10,panelWatts:620,batteries:1,batteryAh:314,batteryKwh:16.08,sameBrand:true,priceCentavos:35000000};
+function form(){const f=new FormData();f.set('hash',hash);f.set('revision',revision);f.append('package','6');return f}
+beforeEach(()=>{vi.clearAllMocks();m.user.mockResolvedValue({role:'ADMIN',email:'admin@example.com'});m.preview.mockResolvedValue({hash,offers:[offer]});m.find.mockResolvedValue({data:{revision}});m.upsert.mockResolvedValue({});m.audit.mockResolvedValue({})});
+describe('catalog publication',()=>{
+ it('restricts publication to admins',async()=>{m.user.mockResolvedValue({role:'AGENT'});await expect(publishCatalog(form())).rejects.toThrow('Unauthorized');expect(m.upsert).not.toHaveBeenCalled()});
+ it('requires an up-to-date reviewed price preview',async()=>{m.preview.mockResolvedValue({hash:'b'.repeat(64),offers:[offer]});await expect(publishCatalog(form())).rejects.toThrow('redirect:/publishing?error=changed');expect(m.upsert).not.toHaveBeenCalled()});
+ it('publishes only the selected customer-safe offers and writes audit history',async()=>{await expect(publishCatalog(form())).rejects.toThrow('redirect:/publishing?saved=published');expect(m.upsert).toHaveBeenCalledOnce();expect(m.upsert.mock.calls[0][0].update.data.packages).toEqual([offer]);expect(m.audit).toHaveBeenCalledOnce()});
+ it('rejects publishing against a newer revision',async()=>{m.find.mockResolvedValue({data:{revision:'e8b5f068-4d25-47e2-a021-e579e1bcc8a4'}});await expect(publishCatalog(form())).rejects.toThrow('redirect:/publishing?error=changed');expect(m.upsert).not.toHaveBeenCalled()});
+ it('restores a validated previous snapshot as a new publication',async()=>{m.lookup.mockResolvedValue({details:{catalog:{schemaVersion:1,revision,publishedAt:'2026-12-19T00:00:00.000Z',packages:[offer]}}});const f=new FormData();f.set('auditId','audit-1');f.set('revision',revision);await expect(restoreCatalog(f)).rejects.toThrow('redirect:/publishing?saved=restored');const restored=m.upsert.mock.calls[0][0].update.data;expect(restored.revision).not.toBe(revision);expect(restored.packages).toEqual([offer])});
+});

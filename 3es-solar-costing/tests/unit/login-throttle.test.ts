@@ -1,0 +1,6 @@
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+const m=vi.hoisted(()=>({query:vi.fn(),remove:vi.fn(),headers:vi.fn()}));
+vi.mock('server-only',()=>({}));vi.mock('next/headers',()=>({headers:m.headers}));vi.mock('../../src/server/db',()=>({db:{$queryRaw:m.query,loginThrottle:{deleteMany:m.remove}}}));
+import {allowLoginAttempt} from '../../src/server/login-throttle';
+beforeEach(()=>{vi.clearAllMocks();vi.stubEnv('TRUST_PROXY','0');vi.spyOn(Math,'random').mockReturnValue(0.5);m.headers.mockResolvedValue(new Headers({'x-real-ip':'203.0.113.1'}))});
+describe('login protection',()=>{it('allows ten attempts and limits subsequent attempts',async()=>{m.query.mockResolvedValueOnce([{attempts:10}]).mockResolvedValueOnce([{attempts:11}]);expect(await allowLoginAttempt()).toBe(true);expect(await allowLoginAttempt()).toBe(false)});it('does not trust client supplied address without the proxy setting',async()=>{m.query.mockResolvedValue([{attempts:1}]);await allowLoginAttempt();expect(m.headers).not.toHaveBeenCalled()});it('uses the trusted proxy address when explicitly enabled',async()=>{vi.stubEnv('TRUST_PROXY','1');m.query.mockResolvedValue([{attempts:1}]);await allowLoginAttempt();expect(m.headers).toHaveBeenCalledOnce()})});

@@ -1,7 +1,7 @@
 node_modules
 .next
 .git
-.env
+.env*
 data
 coverage
 .next-dev
@@ -15,3 +15,7 @@ output/pdf
 tmp/pdfs
 .DS_Store
 **/.DS_Store
+
+# The public image must never include the internal admin app or its environment.
+3es-solar-costing
+private

@@ -1,0 +1,3 @@
+# 3ES Solar costing development
+
+Follow docs/REQUIREMENTS.md and preserve reference artifacts. This is a separate internal application; do not deploy or alter public production infrastructure without explicit approval. Treat v2.1.7 master data as the active baseline and distinguish estimates from confirmed prices. Never invent equipment specifications, compatibility, supplier pricing or warranties. Preserve historical approved quotations. Keep internal prices and profit private, validate on the server, and test financial arithmetic and exports. Document unresolved source conflicts rather than silently changing business rules.

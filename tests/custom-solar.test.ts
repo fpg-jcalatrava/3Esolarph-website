@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assessUpgrade, panelsForFullRecharge, lowestBillUpgrade, systemPayback, estimateCustomSolar, maxAdditionalPanels, panelsForBattery, recommendNearestPackage, suggestCustomSolar, suggestEconomicUpgrade, suggestUpgradeForTarget, withinPvPlanningLimit } from '../src/lib/custom-solar';
+import { assessUpgrade, explainRemainingGrid, nextPackageForCharging, panelsForFullRecharge, lowestBillUpgrade, systemPayback, estimateCustomSolar, maxAdditionalPanels, panelsForBattery, recommendNearestPackage, suggestCustomSolar, suggestEconomicUpgrade, suggestUpgradeForTarget, withinPvPlanningLimit } from '../src/lib/custom-solar';
 import type { EstimatorPackage } from '../src/lib/solar';
 
 const profile = { bill: 10000, rate: 16, daytimePercent: 20, shadingPercent: 10 };
@@ -103,11 +103,11 @@ describe('custom solar energy balance', () => {
   it('does not recommend an uneconomic battery when the existing array is already adequate', () => {
     expect(suggestEconomicUpgrade(profile, eight, 8000, 135000, 135000)).toBeNull();
   });
-  it('limits the 6 kW package to 17 total 620 W panels under the 1.8× planning rule', () => {
-    expect(maxAdditionalPanels(6, six)).toBe(7);
-    expect(withinPvPlanningLimit(6, { ...six, panels: 17 })).toBe(true);
-    expect(withinPvPlanningLimit(6, { ...six, panels: 18 })).toBe(false);
-    expect(maxAdditionalPanels(8, eight)).toBe(9);
+  it('limits the 6 kW and 8 kW packages to Deye reference PV input ratings', () => {
+    expect(maxAdditionalPanels(6, six)).toBe(5);
+    expect(withinPvPlanningLimit(6, { ...six, panels: 15 })).toBe(true);
+    expect(withinPvPlanningLimit(6, { ...six, panels: 16 })).toBe(false);
+    expect(maxAdditionalPanels(8, eight)).toBe(6);
   });
   it('respects the panel limit in economic upgrades even if the best unrestricted result is larger', () => {
     const busy = { ...profile, bill: 25000, daytimePercent: 50 };
@@ -221,24 +221,36 @@ describe('lowest-bill package comparison', () => {
     const small = recommendNearestPackage(input, packages.slice(0, 1))!;
     expect(best.pkg.slug).not.toBe('6kw');
     expect(best.estimatedBill).toBeLessThan(small.estimatedBill);
-    expect(best.estimatedBill).toBeLessThan(1000);
+    expect(best.estimatedBill).toBeLessThan(2000);
   });
   it('selects the lower 10-year cost for the 12000 evening-use example', () => {
     const input = { bill:12000, rate:16, daytimePercent:20, shadingPercent:10 };
     const best = recommendNearestPackage(input, packages)!;
-    expect(best.pkg.slug).toBe('6kw');
-    expect(best.extraPanels).toBe(7);
+    expect(best.pkg.slug).toBe('8kw');
+    expect(best.extraPanels).toBe(3);
     expect(best.extraBatteries).toBe(1);
     expect(best.estimatedBill).toBeCloseTo(115.2);
-    expect(best.costMax + best.estimatedBill * 120).toBeCloseTo(554824);
+    expect(best.costMax + best.estimatedBill * 120).toBeCloseTo(602824);
     const alternative = estimateCustomSolar(input, { panels:12, panelWatts:620, batteries:1 });
     expect(best.costMax + best.estimatedBill * 120).toBeLessThan(366000 + alternative.estimatedBill * 120);
+  });
+  it('compares the next inverter at 15000 and offers the two-battery configuration within its limit', () => {
+    const input = { bill:15000, rate:16, daytimePercent:50, shadingPercent:10 };
+    const best = recommendNearestPackage(input, packages)!;
+    expect(best.pkg.slug).toBe('8kw');
+    expect(best.pkg.panels + best.extraPanels).toBe(18);
+    expect(best.estimatedBill).toBeCloseTo(1306.94016);
+    const option = lowestBillUpgrade(input, { panels:18, panelWatts:620, batteries:1 }, 8)!;
+    expect(option.extraPanels).toBe(2);
+    expect(option.extraBatteries).toBe(1);
+    expect(option.estimatedBill).toBeCloseTo(115.2);
+    expect(option.costMax).toBe(151000);
   });
   it('does not recommend a costly battery to save only a little more on a 13000 bill', () => {
     const input = { bill:13000, rate:16, daytimePercent:50, shadingPercent:10 };
     const best = recommendNearestPackage(input, packages)!;
-    expect(best.pkg.slug).toBe('6kw');
-    expect(best.extraPanels).toBe(7);
+    expect(best.pkg.slug).toBe('8kw');
+    expect(best.extraPanels).toBe(3);
     expect(best.extraBatteries).toBe(0);
     expect(best.estimatedBill).toBeCloseTo(306.94016, 4);
     const withBattery = estimateCustomSolar(input, { panels:17, panelWatts:620, batteries:2 });
@@ -275,7 +287,7 @@ describe('optional lowest-bill upgrade', () => {
   it('finds the cheapest additions that reach the grid-import floor', () => {
     const input = { bill:13000, rate:16, daytimePercent:50, shadingPercent:10 };
     const system = { panels:17, panelWatts:620, batteries:1 };
-    const option = lowestBillUpgrade(input, system, 6)!;
+    const option = lowestBillUpgrade(input, system, 8)!;
     expect(option.extraPanels).toBe(0);
     expect(option.extraBatteries).toBe(1);
     expect(option.costMin).toBe(135000);
@@ -286,25 +298,25 @@ describe('optional lowest-bill upgrade', () => {
   });
   it('accounts for each remaining electricity bill in system and upgrade payback', () => {
     const input = { bill:12000, rate:16, daytimePercent:20, shadingPercent:10 };
-    const current = { panels:12, panelWatts:620, batteries:1 };
+    const current = { panels:14, panelWatts:620, batteries:1 };
     const currentBill = estimateCustomSolar(input, current).estimatedBill;
-    const option = lowestBillUpgrade(input, current, 6)!;
+    const option = lowestBillUpgrade(input, current, 8)!;
     expect(currentBill).toBeCloseTo(3372.38016);
     expect(option.estimatedBill).toBeCloseTo(115.2);
     expect(option.monthlySavings).toBeCloseTo(currentBill - option.estimatedBill);
     const incremental = assessUpgrade(option.costMin, option.costMax, option.monthlySavings);
-    expect(incremental.paybackMin).toBeCloseTo(4.477, 2);
-    expect(incremental.paybackMax).toBeCloseTo(4.477, 2);
-    const original = systemPayback(12000, currentBill, 366000, 366000)!;
-    const upgraded = systemPayback(12000, option.estimatedBill, 541000, 541000)!;
-    expect(original.minYears).toBeCloseTo(366000 / ((12000 - currentBill) * 12));
-    expect(upgraded.minYears).toBeCloseTo(541000 / ((12000 - option.estimatedBill) * 12));
+    expect(incremental.paybackMin).toBeCloseTo(159000 / (3257.18016 * 12), 3);
+    expect(incremental.paybackMax).toBeCloseTo(159000 / (3257.18016 * 12), 3);
+    const original = systemPayback(12000, currentBill, 430000, 430000)!;
+    const upgraded = systemPayback(12000, option.estimatedBill, 589000, 589000)!;
+    expect(original.minYears).toBeCloseTo(430000 / ((12000 - currentBill) * 12));
+    expect(upgraded.minYears).toBeCloseTo(589000 / ((12000 - option.estimatedBill) * 12));
   });
   it('reports when the inverter planning limit prevents reaching the floor', () => {
     const input = { bill:30000, rate:16, daytimePercent:50, shadingPercent:10 };
     const system = { panels:10, panelWatts:620, batteries:1 };
     const option = lowestBillUpgrade(input, system, 6)!;
-    expect(option.extraPanels).toBeLessThanOrEqual(7);
+    expect(option.extraPanels).toBeLessThanOrEqual(5);
     expect(option.reachesGridFloor).toBe(false);
     expect(option.estimatedBill).toBeGreaterThan(115.2);
   });
@@ -327,5 +339,63 @@ describe('panel sizing for a full usable battery recharge', () => {
   });
   it('returns no sizing when generation is unavailable', () => {
     expect(panelsForFullRecharge({ ...profile, shadingPercent:100 }, 2, 620)).toBeNull();
+  });
+});
+
+describe('a battery needs surplus solar to reduce the bill', () => {
+  it('does not credit a second battery for a 15000 balanced-use bill when 15 panels have no charging surplus', () => {
+    const input = { bill:15000, rate:16, daytimePercent:50, shadingPercent:10 };
+    const one = estimateCustomSolar(input, { panels:15, panelWatts:620, batteries:1 });
+    const two = estimateCustomSolar(input, { panels:15, panelWatts:620, batteries:2 });
+    expect(one.solarRemaining).toBeCloseTo(11.48825);
+    expect(one.batteryChargeInput).toBeCloseTo(one.solarRemaining);
+    expect(two.batteryChargeInput).toBeCloseTo(one.batteryChargeInput);
+    expect(two.estimatedBill).toBeCloseTo(one.estimatedBill);
+    expect(maxAdditionalPanels(6, { panels:15, panelWatts:620, batteries:1 })).toBe(0);
+  });
+});
+
+
+describe('larger package for battery charging', () => {
+  const packages: EstimatorPackage[] = [
+    { slug:'6kw', name:'6 kW', inverter_kw:6, panels:10, panel_watts:620, batteries:1, battery_ah:314, price_centavos:35000000 },
+    { slug:'8kw', name:'8 kW', inverter_kw:8, panels:14, panel_watts:620, batteries:1, battery_ah:314, price_centavos:43000000 },
+    { slug:'10kw', name:'10 kW', inverter_kw:10, panels:18, panel_watts:620, batteries:1, battery_ah:314, price_centavos:49000000 },
+  ];
+  it('offers the 8 kW package for 15000 balanced use with two batteries and 20 panels', () => {
+    const input = { bill:15000, rate:16, daytimePercent:50, shadingPercent:10 };
+    const result = nextPackageForCharging(input, { panels:15, panelWatts:620, batteries:2 }, 6, packages)!;
+    expect(result.pkg.slug).toBe('8kw');
+    expect(result.system).toEqual({ panels:20, panelWatts:620, batteries:2 });
+    expect(result.costMin).toBe(613000);
+    expect(result.estimate.estimatedBill).toBeCloseTo(115.2);
+    expect(result.estimate.solarRemaining).toBeLessThan(result.estimate.batteryCapacity / 0.9);
+  });
+  it('does not offer another package when current panels already meet evening needs', () => {
+    const input = { bill:10000, rate:16, daytimePercent:50, shadingPercent:10 };
+    expect(nextPackageForCharging(input, { panels:15, panelWatts:620, batteries:2 }, 6, packages)).toBeNull();
+  });
+  it('does not invent a package when none meets the planning limit', () => {
+    const input = { bill:50000, rate:16, daytimePercent:50, shadingPercent:10 };
+    expect(nextPackageForCharging(input, { panels:15, panelWatts:620, batteries:2 }, 6, packages)).toBeNull();
+  });
+});
+
+
+describe('explaining the remaining grid bill', () => {
+  it('identifies limited solar for charging and storage for a balanced 15000 bill', () => {
+    const p = { bill:15000, rate:16, daytimePercent:50, shadingPercent:10 };
+    const result = estimateCustomSolar(p, { panels:18, panelWatts:620, batteries:1 });
+    expect(explainRemainingGrid(result)).toEqual({ daytimeShortfall:false, eveningShortfall:true, insufficientChargingEnergy:true, insufficientBatteryCapacity:true });
+  });
+  it('identifies lack of charging solar separately from storage capacity', () => {
+    const p = { bill:15000, rate:16, daytimePercent:50, shadingPercent:10 };
+    const result = estimateCustomSolar(p, { panels:15, panelWatts:620, batteries:2 });
+    expect(explainRemainingGrid(result)).toEqual({ daytimeShortfall:false, eveningShortfall:true, insufficientChargingEnergy:true, insufficientBatteryCapacity:false });
+  });
+  it('does not claim daytime or evening shortfalls at the grid-import floor', () => {
+    const p = { bill:10000, rate:16, daytimePercent:50, shadingPercent:10 };
+    const result = estimateCustomSolar(p, { panels:13, panelWatts:620, batteries:1 });
+    expect(explainRemainingGrid(result)).toEqual({ daytimeShortfall:false, eveningShortfall:false, insufficientChargingEnergy:false, insufficientBatteryCapacity:false });
   });
 });

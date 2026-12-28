@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model AppUser {
+  id String @id @default(cuid())
+  email String @unique
+  passwordHash String
+  sessionVersion Int @default(0)
+  mustChangePassword Boolean @default(false)
+  role String
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+}
+model LoginThrottle {
+  key String @id
+  attempts Int @default(0)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+model Component {
+  id          String @id
+  name        String
+  category    String
+  unit        String
+  brand       String?
+  details     Json
+  prices      SupplierPrice[]
+  updatedAt   DateTime @updatedAt
+  @@index([category, brand])
+}
+model Supplier {
+  id String @id @default(cuid())
+  name String @unique
+  prices SupplierPrice[]
+}
+model SupplierPrice {
+  id String @id @default(cuid())
+  componentId String
+  component Component @relation(fields: [componentId], references: [id])
+  supplierId String?
+  supplier Supplier? @relation(fields: [supplierId], references: [id])
+  amountCentavos BigInt?
+  status String
+  source String?
+  vatStatus String @default("unconfirmed")
+  effectiveAt DateTime @default(now())
+  supersededAt DateTime?
+  @@index([componentId, effectiveAt])
+}
+model PackageTemplate {
+  id String @id
+  data Json
+  updatedAt DateTime @updatedAt
+}
+model RuleVersion {
+  id String @id
+  data Json
+  createdAt DateTime @default(now())
+}
+model Customer {
+  id String @id @default(cuid())
+  name String
+  email String?
+  phone String?
+  projects Project[]
+  createdAt DateTime @default(now())
+}
+model Project {
+  id String @id @default(cuid())
+  reference String @unique
+  name String
+  status String @default("DRAFT")
+  customerId String?
+  createdById String?
+  source String @default("INTERNAL")
+  websiteInquiryReference String? @unique
+  customer Customer? @relation(fields: [customerId], references: [id])
+  site String?
+  revisions CostingRevision[]
+  quotations Quotation[]
+  notifications AdminNotification[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model CostingRevision {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields: [projectId], references: [id])
+  number Int
+  state String @default("DRAFT")
+  snapshot Json
+  quotation Quotation?
+  createdAt DateTime @default(now())
+  @@unique([projectId, number])
+}
+model AuditLog {
+  id String @id @default(cuid())
+  actorId String?
+  action String
+  target String
+  details Json?
+  createdAt DateTime @default(now())
+  @@index([target, createdAt])
+}
+model ProposalReview {
+  id String @id @default(cuid())
+  quotationId String @unique
+  quotation Quotation @relation(fields:[quotationId], references:[id], onDelete:Restrict)
+  requestedBy String
+  requestNote String @default("")
+  status String @default("PENDING")
+  responseNote String @default("")
+  reviewedBy String?
+  requestedAt DateTime @default(now())
+  reviewedAt DateTime?
+  notifications AdminNotification[]
+  @@index([status, requestedAt])
+}
+model AdminNotification {
+  id String @id @default(cuid())
+  kind String
+  projectId String?
+  project Project? @relation(fields:[projectId], references:[id], onDelete:Cascade)
+  reviewId String?
+  review ProposalReview? @relation(fields:[reviewId], references:[id], onDelete:Cascade)
+  createdAt DateTime @default(now())
+  readAt DateTime?
+  @@index([readAt, createdAt])
+}
+model Quotation {
+  id String @id @default(cuid())
+  reference String @unique
+  projectId String
+  project Project @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  revisionId String @unique
+  revision CostingRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  document Json
+  review ProposalReview?
+  stage String @default("FINAL")
+  approvedBy String
+  approvedAt DateTime @default(now())
+  @@index([projectId, approvedAt])
+}
+model CommercialDefaults {
+  id Int @id
+  version Int @default(1)
+  settings Json
+  updatedAt DateTime @updatedAt
+}
+model CalculationPreview {
+  id String @id @default(cuid())
+  payload Json
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([expiresAt])
+}
+
+model WebsiteInquiry {
+  reference String @id
+  payload Json
+  payloadDigest String
+  status String @default("NEW")
+  receivedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, receivedAt])
+}

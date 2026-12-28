@@ -1,0 +1,25 @@
+import {beforeEach,describe,it,expect,vi} from 'vitest';
+import master from '../../references/v2.1.7/3ES_Master_Data.json';
+import {sixKwReference} from '../../src/lib/six-kw-reference';
+import {masterId} from '../../src/lib/itemized-master';
+import {agentMaterialRows} from '../../src/lib/agent-calculation';
+import {commercialDefaults} from '../../src/lib/commercial-input';
+const mocks=vi.hoisted(()=>({templates:vi.fn(),layout:vi.fn(),commercial:vi.fn()}));
+vi.mock('server-only',()=>({}));
+vi.mock('../../src/server/db',()=>({db:{packageTemplate:{findMany:mocks.templates,findUnique:mocks.layout}}}));
+vi.mock('../../src/server/commercial-defaults',()=>({getCommercialDefaults:mocks.commercial}));
+import {resolvePackageMatch,matchedPackageDefaults} from '../../src/server/package-match';
+const standard:Record<string,{masterId:string;qty:string}>=Object.fromEntries(sixKwReference.map(x=>[x.id,{masterId:masterId(x.id),qty:x.qty}]));
+standard.sixkw_panel.qty='18';standard.sixkw_battery={masterId:'battery_deye_se_f16',qty:'1'};
+const plus={...structuredClone(standard),sixkw_panel:{masterId:'panel',qty:'24'},sixkw_battery:{masterId:'battery_deye_se_f16',qty:'2'},sixkw_labor:{masterId:'labor',qty:'2'}};
+const catalog={...master,components:[...master.components,{id:'deye_ref_10kw',name:'Deye 10',category:'Inverters',unit:'pc',kw:10,type:'Hybrid',brand:'Deye'}],prices:[...master.prices,...sixKwReference.map(x=>({id:masterId(x.id),price:Number(x.price),status:'Estimated'})),{id:'battery_deye_se_f16',price:118000,status:'Estimated'}],packageDefaults:{'10':standard,'10plus':plus},itemizedDefaults:standard};
+const templates=[{id:'layout_10kw',data:{rows:3,strings:3}},{id:'layout_10pluskw',data:{rows:3,strings:3}},{id:'inverter_10pluskw',data:{inverter:'deye_ref_10kw'}}];
+const input={packageKey:'10',inverter:'deye_ref_10kw',batteryId:'battery_deye_se_f16',panels:24,batteries:2,rows:3,strings:3};
+const standardCommercial={...commercialDefaults,markupValue:'19',minimumTotal:'480000'},plusCommercial={...commercialDefaults,markupValue:'15',minimumTotal:'660000'};
+beforeEach(()=>{vi.clearAllMocks();mocks.templates.mockResolvedValue(templates);mocks.layout.mockResolvedValue({data:{strings:3}});mocks.commercial.mockImplementation(async(id:number)=>({settings:id===1010?plusCommercial:standardCommercial}));});
+describe('package matching and project customizations',()=>{
+ const rows=agentMaterialRows(catalog,{...input,defaultStrings:3});
+ it('matches an automatically adjusted configuration and loads the target defaults',async()=>{expect(await resolvePackageMatch(catalog,input,standardCommercial,rows)).toEqual({match:'10plus',blocked:false});const target=await matchedPackageDefaults(catalog,input,'10plus');expect(target.settings.markupValue).toBe('15');expect(target.rows.find(row=>row.id==='sixkw_labor')?.qty).toBe('2');});
+ it('preserves manually changed materials and commercial settings',async()=>{const changed=rows.map(row=>row.id==='sixkw_labor'?{...row,qty:'3'}:row);expect(await resolvePackageMatch(catalog,input,standardCommercial,changed)).toEqual({match:'10plus',blocked:true});expect(await resolvePackageMatch(catalog,input,{...standardCommercial,extra:'1000'},rows)).toEqual({match:'10plus',blocked:true});});
+ it('retains a revision with manually changed unit prices',async()=>{const changed=rows.map(row=>row.id==='sixkw_labor'?{...row,price:'1'}:row);expect(await resolvePackageMatch(catalog,input,standardCommercial,changed,true)).toEqual({match:'10plus',blocked:true});});
+});

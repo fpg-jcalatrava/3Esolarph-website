@@ -1,0 +1,10 @@
+'use client';
+import {groupByBrand} from '../lib/component-brands';
+import {useState,type FormEvent} from 'react';
+import {useRouter} from 'next/navigation';
+import {updatePlannerSystem} from '../app/solar-planner/quote/[id]/actions';
+type Choice={id:string;name:string;brand?:string;kw?:number};
+export function PlannerSystemEditor({projectId,revision,initial,inverters}:{projectId:string;revision:number;initial:{inverter:string};inverters:Choice[]}){
+ const [inverter,setInverter]=useState(initial.inverter),[pending,setPending]=useState(false),[error,setError]=useState(''),[success,setSuccess]=useState(false);const router=useRouter();async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();if(pending)return;setPending(true);setError('');setSuccess(false);try{const result=await updatePlannerSystem(new FormData(event.currentTarget));if(result.ok){setSuccess(true);router.refresh()}else setError(result.error??'Unable to update the system.')}catch{setError('Unable to update the system. Please try again.')}finally{setPending(false)}}const selected=inverters.find(x=>x.id===inverter);
+ return <details className="cost-details planner-system-editor"><summary>Change System</summary><p>Choose another {selected?.kw??''} kW inverter. The package configuration determines the panels, battery and layout, and the estimate will be recalculated.</p><form onSubmit={submit}><input type="hidden" name="projectId" value={projectId}/><input type="hidden" name="revision" value={revision}/><label>Inverter Model<select name="inverter" value={inverter} onChange={e=>setInverter(e.target.value)} required>{groupByBrand(inverters).map(group=><optgroup key={group.key} label={group.label}>{group.items.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</optgroup>)}</select></label><p>Equipment compatibility and the final site design still need review.</p>{error&&<p role="alert" className="warning">{error}</p>}{success&&<p role="status">System updated.</p>}<button disabled={!inverter||pending}>{pending?'Updating…':'Update System'}</button></form></details>;
+}

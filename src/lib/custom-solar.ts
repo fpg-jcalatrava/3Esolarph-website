@@ -5,7 +5,12 @@ export const CUSTOM_SOLAR = { panelWatts: 650, batteryAh: 314, chargingEfficienc
 export const UPGRADE_PAYBACK_YEARS = 3.5;
 export const COMPARISON_YEARS = 10;
 export const EXTRA_PANEL_PRICE = 8000;
-export const MAX_PV_TO_INVERTER_RATIO = 1.8;
+// Conservative planning ceiling based on the manufacturer’s max PV input power (not PV access power):
+// https://www.deyeinverter.com/product/single-phase-low-voltage-hybrid-inverter/SUN3-3-6-4-5-6KSG06LP1EUBM1-BM2-3394.html
+// https://www.deyeinverter.com/product/single-phase-low-voltage-hybrid-inverter/sun7-7-6-8ksg05lp1eusm2.html
+// https://www.deyeinverter.com/product/single-phase-low-voltage-hybrid-inverter/sun12-14-16-18ksg01lp1euam3p.html
+// Other inverter models, per-MPPT currents and string voltages must be checked separately.
+export const MAX_PV_TO_INVERTER_RATIO = 1.6;
 export type SolarProfile = { bill: number; rate: number; daytimePercent: number; shadingPercent: number };
 export type SolarComponents = { panels: number; panelWatts: number; batteries: number };
 
@@ -41,6 +46,18 @@ export function estimateCustomSolar(profile: SolarProfile, system: SolarComponen
   return { dailyUse, gridBaseline, dayDemand, nightDemand, dailyGeneration, directSolar, solarRemaining, batteryCapacity, batteryChargeInput, batteryDelivered, dayGrid, nightGrid, gridDaily, estimatedBill, savings: Math.max(0, bill - estimatedBill), unusedSolar: Math.max(0, solarRemaining - batteryChargeInput) };
 }
 
+/** Explain the modeled sources of grid use, independent of the electricity rate. */
+export function explainRemainingGrid(result: ReturnType<typeof estimateCustomSolar>) {
+  const epsilon = 1e-7;
+  const eveningShortfall = result.nightGrid > epsilon;
+  return {
+    daytimeShortfall: result.dayGrid > epsilon,
+    eveningShortfall,
+    insufficientChargingEnergy: eveningShortfall && result.solarRemaining * CUSTOM_SOLAR.chargingEfficiency * ESTIMATOR_ASSUMPTIONS.batteryDischargeEfficiency < result.nightDemand - epsilon,
+    insufficientBatteryCapacity: eveningShortfall && result.batteryCapacity * ESTIMATOR_ASSUMPTIONS.batteryDischargeEfficiency < result.nightDemand - epsilon,
+  };
+}
+
 /** Size for the assumed average day, not a guarantee of full charging or off-grid operation. */
 export function suggestCustomSolar(profile: SolarProfile, panelWatts: number = CUSTOM_SOLAR.panelWatts) {
   const dailyUse = profile.bill / profile.rate / 30;
@@ -73,6 +90,24 @@ export function panelsForFullRecharge(profile: SolarProfile, batteries: number, 
   const yieldPerPanel = panelWatts / 1000 * ESTIMATOR_ASSUMPTIONS.peakSunHours * ESTIMATOR_ASSUMPTIONS.performanceRatio * (1 - profile.shadingPercent / 100);
   if (!(yieldPerPanel > 0) || !Number.isFinite(yieldPerPanel)) return null;
   return Math.ceil((dayDemand + usableCapacity / CUSTOM_SOLAR.chargingEfficiency) / yieldPerPanel - 1e-10);
+}
+
+/** Find the next larger listed inverter that can support the desired panels and batteries. */
+export function nextPackageForCharging<T extends EstimatorPackage>(profile: SolarProfile, current: SolarComponents, inverterKw: number, packages: T[]) {
+  const required = panelsForBattery(profile, current.batteries, current.panelWatts);
+  if (!required || required <= current.panels) return null;
+  const candidates = packages.filter(pkg => pkg.inverter_kw > inverterKw && pkg.panel_watts === current.panelWatts && withinPvPlanningLimit(pkg.inverter_kw, { panels: pkg.panels, panelWatts: pkg.panel_watts, batteries: pkg.batteries })).map(pkg => {
+    const panels = Math.max(required, current.panels, pkg.panels);
+    const batteries = Math.max(current.batteries, pkg.batteries);
+    const system = { panels, panelWatts: pkg.panel_watts, batteries };
+    if (!withinPvPlanningLimit(pkg.inverter_kw, system)) return null;
+    const extraPanels = panels - pkg.panels;
+    const extraBatteries = batteries - pkg.batteries;
+    const costMin = pkg.price_centavos / 100 + extraPanels * EXTRA_PANEL_PRICE + extraBatteries * EXTRA_BATTERY_PRICE.min;
+    const costMax = pkg.price_centavos / 100 + extraPanels * EXTRA_PANEL_PRICE + extraBatteries * EXTRA_BATTERY_PRICE.max;
+    return { pkg, system, extraPanels, extraBatteries, costMin, costMax, estimate: estimateCustomSolar(profile, system) };
+  }).filter((candidate): candidate is NonNullable<typeof candidate> => candidate !== null);
+  return candidates.sort((a, b) => a.pkg.inverter_kw - b.pkg.inverter_kw || a.costMax - b.costMax)[0] ?? null;
 }
 
 /** Compare an upgrade using only its added cost and the additional savings it generates. */

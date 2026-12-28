@@ -1,0 +1,107 @@
+[
+  {
+    "id": "inv0",
+    "panels": 4,
+    "rows": 1,
+    "strings": 1,
+    "batteries": 0
+  },
+  {
+    "id": "inv1",
+    "panels": 7,
+    "rows": 1,
+    "strings": 1,
+    "batteries": 0
+  },
+  {
+    "id": "inv2",
+    "panels": 13,
+    "rows": 2,
+    "strings": 2,
+    "batteries": 0
+  },
+  {
+    "id": "inv3",
+    "panels": 24,
+    "rows": 3,
+    "strings": 3,
+    "batteries": 0
+  },
+  {
+    "id": "inv4",
+    "panels": 24,
+    "rows": 3,
+    "strings": 3,
+    "batteries": 0
+  },
+  {
+    "id": "inv5",
+    "panels": 36,
+    "rows": 3,
+    "strings": null,
+    "batteries": 1
+  },
+  {
+    "id": "inv6",
+    "panels": 10,
+    "rows": 2,
+    "strings": null,
+    "batteries": 1
+  },
+  {
+    "id": "inv7",
+    "panels": 14,
+    "rows": 2,
+    "strings": null,
+    "batteries": 1
+  },
+  {
+    "id": "inv8",
+    "panels": 18,
+    "rows": 3,
+    "strings": null,
+    "batteries": 1
+  },
+  {
+    "id": "inv9",
+    "panels": 24,
+    "rows": 4,
+    "strings": null,
+    "batteries": 2
+  },
+  {
+    "id": "inv10",
+    "panels": 10,
+    "rows": 2,
+    "strings": null,
+    "batteries": 1
+  },
+  {
+    "id": "inv11",
+    "panels": 14,
+    "rows": 2,
+    "strings": null,
+    "batteries": 1
+  },
+  {
+    "id": "inv12",
+    "panels": 18,
+    "rows": 3,
+    "strings": null,
+    "batteries": 1
+  },
+  {
+    "id": "inv13",
+    "panels": 24,
+    "rows": 4,
+    "strings": null,
+    "batteries": 2
+  },
+  {
+    "id": "inv14",
+    "panels": 36,
+    "rows": 3,
+    "strings": null,
+    "batteries": 1
+  }
+]

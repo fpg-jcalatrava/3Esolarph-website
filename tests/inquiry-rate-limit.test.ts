@@ -1,0 +1,2 @@
+import {describe,it,expect,vi} from 'vitest';
+describe('inquiry request backstop',()=>{it('limits repeated requests and recovers after its time window',async()=>{vi.resetModules();const {allowInquiry}=await import('../src/lib/inquiry-rate-limit');for(let i=0;i<30;i++)expect(allowInquiry('test',1000)).toBe(true);expect(allowInquiry('test',1000)).toBe(false);expect(allowInquiry('other',1000)).toBe(true);expect(allowInquiry('test',601001)).toBe(true)})});

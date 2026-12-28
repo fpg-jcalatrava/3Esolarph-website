@@ -1,0 +1,53 @@
+{
+  "gap": 20,
+  "endAllowance": 100,
+  "spacing": 1.2,
+  "acMcb": 2,
+  "acSpd": 2,
+  "dcMcb": 1,
+  "dcSpd": 1,
+  "railMode": "short",
+  "markup": 25,
+  "round": 5000,
+  "vat": 0,
+  "cont": 0,
+  "markupMode": "percent",
+  "batteryBrandPolicy": "same_as_hybrid_inverter",
+  "batteryAlternativeApprovalRequired": true,
+  "batteryCompatibilityRequired": true,
+  "batteryPreferredAh": 314,
+  "batteryPreferredVoltage": 51.2,
+  "batteryPriceIsBudgetReference": true,
+  "supplierRFQExcludeCategories": [
+    "Labor_Services"
+  ],
+  "supplierRFQExcludeZeroQuantity": true,
+  "supplierRFQExcludeInternalPrices": true,
+  "installationCostMode": "cumulative_capacity_tier",
+  "installationTierRate": 0.3,
+  "installationTiers": [
+    6,
+    8,
+    10,
+    12,
+    16
+  ],
+  "installationTierCategories": [
+    "Electrical_Protection",
+    "Cables",
+    "Conduits",
+    "Enclosures",
+    "Labor_Services",
+    "Installation_Accessories"
+  ],
+  "installationTierRounding": "ceil_whole_peso",
+  "installationMultiInverterPolicy": "sum per-inverter lot budgets; highest selected inverter tier for shared protection and battery-wire unit budgets; manual overrides for actual allocation",
+  "installationTierOutOfRange": "up to 6 kW uses baseline; intermediate capacities use next tier; above 16 kW uses highest tier with review warning",
+  "batteryBrandDefaults": {
+    "GoodWe": "battery_gw",
+    "Deye": "battery",
+    "Solis": "battery"
+  },
+  "mixedBatteryPolicy": "Separate reviewed estimates for mixed hybrid brands; no combined automatic battery price or export.",
+  "otherAccessoriesPolicy": "One combined project lot; budget sums one tier-priced lot per inverter; quantity and unit cost overrides allowed; include in supplier RFQ."
+}

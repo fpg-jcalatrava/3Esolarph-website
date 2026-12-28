@@ -1,0 +1,12 @@
+import {describe,it,expect} from 'vitest';
+import {commercialDefaults,commercialSchema,commercialTerms} from '../../src/lib/commercial-input';
+import {commercial} from '../../src/lib/calculations';
+describe('commercial settings',()=>{
+ it('defaults to 25% markup and ₱5,000 rounding',()=>{const v=commercialTerms(commercialSchema.parse({}));expect(v).toEqual({contingencyBps:0n,extra:0n,markup:{kind:'percentage',bps:2500n},discount:0n,vatBps:0n,roundTo:500000n,minimumTotal:0n})});
+ it('converts decimals exactly and calculates terms in order',()=>{const terms=commercialTerms({...commercialDefaults,markupValue:'10',contingency:'8',extra:'0.01',discount:'1000.25',vat:'12',roundTo:'5000'});const result=commercial({direct:30391000n,...terms});expect(terms.extra).toBe(1n);expect(terms.discount).toBe(100025n);expect(result.selling).toBe(36500000n);expect(result.vat).toBe(4380000n)});
+ it('supports fixed markup and zero rounding',()=>{const terms=commercialTerms({...commercialDefaults,markupMode:'fixed',markupValue:'1234.56',roundTo:'0'});expect(commercial({direct:100000n,...terms}).selling).toBe(223456n)});
+ it('applies the package minimum to the final proposal total and adjusts profit',()=>{const terms=commercialTerms({...commercialDefaults,markupValue:'0',roundTo:'0',minimumTotal:'350000'});const result=commercial({direct:30000000n,...terms});expect(result.total).toBe(35000000n);expect(result.minimumAdjustment).toBe(5000000n);expect(result.profit).toBe(5000000n)});
+ it('keeps a higher calculated price and applies the minimum including VAT',()=>{const terms=commercialTerms({...commercialDefaults,markupValue:'0',roundTo:'0',vat:'12',minimumTotal:'336000'});const floored=commercial({direct:20000000n,...terms});expect(floored.selling).toBe(30000000n);expect(floored.vat).toBe(3600000n);expect(floored.total).toBe(33600000n);const higher=commercial({direct:40000000n,...terms});expect(higher.minimumAdjustment).toBe(0n);expect(higher.total).toBe(44800000n)});
+ it('handles centavo rounding when VAT makes an exact minimum unavailable',()=>{const terms=commercialTerms({...commercialDefaults,markupValue:'0',roundTo:'0',vat:'100',minimumTotal:'0.01'});const result=commercial({direct:0n,...terms});expect(result.total).toBe(2n);expect(result.selling).toBe(1n)});
+ it('rejects negative and malformed values',()=>{expect(()=>commercialSchema.parse({...commercialDefaults,discount:'-1'})).toThrow();expect(()=>commercialSchema.parse({...commercialDefaults,vat:'0.001'})).toThrow()});
+});

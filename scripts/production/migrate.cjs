@@ -23,7 +23,7 @@ db.transaction(() => {
     record.run(file, checksum);
     console.log(`Applied ${file}`);
   }
-  const required = { solar_packages: ['id','name','slug','inverter_kw','panels','panel_watts','batteries','battery_ah','price_centavos','description','published','display_order'], inquiries: ['id','reference','name','email','phone','address','city','province','property_type','monthly_bill','package_id','message','status','created_at'], admin_users: ['id','email','password_hash'], sessions: ['id','admin_id','expires_at'] };
+  const required = { solar_packages: ['id','name','slug','inverter_kw','panels','panel_watts','batteries','battery_ah','price_centavos','description','published','display_order'], inquiries: ['id','reference','name','email','phone','address','city','province','property_type','monthly_bill','package_id','message','status','created_at'] };
   for (const [table, columns] of Object.entries(required)) {
     const actual = new Set(db.pragma(`table_info(${table})`).map(column => column.name));
     for (const column of columns) if (!actual.has(column)) throw new Error(`Incompatible schema: ${table}.${column} is missing`);

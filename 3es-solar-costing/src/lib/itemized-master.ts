@@ -1,0 +1,7 @@
+/** Exact matches only; other detailed parts are maintained as distinct master components. */
+const links:Record<string,string>={sixkw_pv_positive:'pvwire',sixkw_pv_negative:'pvwire',sixkw_ac_line:'acwire',sixkw_ac_neutral:'acwire',sixkw_ac_mccb:'ac',sixkw_inverter:'inv6',sixkw_panel:'panel',sixkw_battery:'battery_deye_se_f16',sixkw_rail:'r24',sixkw_splice:'splice',sixkw_foot:'foot',sixkw_mid:'mid',sixkw_end:'end',sixkw_ats:'ats',sixkw_battery_protection:'mccb',sixkw_ac_breaker:'ac',sixkw_dc_breaker:'dc',sixkw_ac_spd:'aspd',sixkw_dc_spd:'dspd',sixkw_labor:'labor',sixkw_pvcable:'pvwire',sixkw_pv_conduit:'conduit',sixkw_grid_wire:'acwire',sixkw_battery_cable:'bw'};
+export const masterId=(id:string)=>links[id]??id;
+export const reviewedPriceTransfers=Object.entries(links).filter(([id])=>!['sixkw_pv_positive','sixkw_pv_negative','sixkw_ac_line','sixkw_ac_neutral','sixkw_ac_mccb','sixkw_battery','sixkw_battery_protection','sixkw_ac_breaker','sixkw_dc_breaker','sixkw_ac_spd','sixkw_dc_spd','sixkw_labor','sixkw_pvcable','sixkw_pv_conduit','sixkw_grid_wire','sixkw_battery_cable'].includes(id));
+export const reviewedPriceTransfersV2=Object.entries(links).filter(([id])=>['sixkw_battery_protection','sixkw_ac_breaker','sixkw_dc_breaker','sixkw_ac_spd','sixkw_dc_spd','sixkw_labor'].includes(id));
+
+export const perMeterTransfers=[['sixkw_pvcable','pvwire'],['sixkw_pv_conduit','conduit'],['sixkw_grid_wire','acwire'],['sixkw_battery_cable','bw']] as const;
