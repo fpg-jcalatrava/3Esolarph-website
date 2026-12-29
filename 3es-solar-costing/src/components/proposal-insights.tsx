@@ -1,6 +1,5 @@
 import 'server-only';
-import {energyEstimate} from '../lib/solar-planner';
-import {illustrativeBalancedBill,illustrativeProfile} from '../lib/package-bill-target';
+import {illustrativeSolarEstimate} from '../lib/proposal-solar-estimate';
 
 type Estimate={bill?:unknown;daytime?:unknown;estimatedBill?:unknown;monthlySavings?:unknown;dailyGeneration?:unknown};
 const finite=(value:unknown):number|null=>typeof value==='number'&&Number.isFinite(value)&&value>=0?value:null;
@@ -11,10 +10,7 @@ export function ProposalInsights({estimate,totalCentavos,pending,pvWatts,battery
  const saved=raw&&finite(raw.bill)!==null&&finite(raw.bill)!==0?raw:null;
  const canExample=!saved&&typeof pvWatts==='number'&&Number.isFinite(pvWatts)&&pvWatts>0&&Number.isInteger(batteryCount)&&batteryCount>=0&&(batteryCount===0||(typeof batteryKwh==='number'&&Number.isFinite(batteryKwh)&&batteryKwh>0));
  let example:Estimate|null=null;
- if(canExample){
-  const bill=illustrativeBalancedBill(1,batteryCount,batteryKwh??0,pvWatts);
-  if(bill!==null){const result=energyEstimate({...illustrativeProfile,bill},1,pvWatts,batteryCount,batteryKwh??0);example={bill,daytime:illustrativeProfile.daytime,estimatedBill:result.bill,monthlySavings:result.savings,dailyGeneration:result.generation}}
- }
+ if(canExample)example=illustrativeSolarEstimate(pvWatts,batteryCount,batteryKwh);
  const data=saved??example;
  const bill=finite(data?.bill),after=finite(data?.estimatedBill),savings=finite(data?.monthlySavings),generation=finite(data?.dailyGeneration),daytime=finite(data?.daytime);
  const total=Number(totalCentavos)/100;
