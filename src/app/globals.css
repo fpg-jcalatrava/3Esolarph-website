@@ -937,3 +937,15 @@ details summary { cursor: pointer; }
 .footer .footer-cookie-settings { display:block; margin:10px 0; padding:0; border:0; background:none; color:#cfe0d5; font:inherit; font-size:14.5px; font-weight:600; text-align:left; cursor:pointer; }
 .footer .footer-cookie-settings:hover { color:var(--lime); }
 @media(max-width:600px) { .cookie-notice { left:12px; bottom:max(12px,env(safe-area-inset-bottom)); width:calc(100vw - 24px); padding:16px; } .cookie-notice-actions { width:100%; } .cookie-notice-actions button { flex:1; } }
+
+/* Consistent controls and navigation across public pages. */
+:is(a,button,summary):focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+:is(input:not([type='checkbox']):not([type='radio']),select,textarea) { min-width:0; max-width:100%; }
+.mobile-menu nav { max-height:min(70dvh,600px); overflow-y:auto; overscroll-behavior:contain; }
+.mobile-menu nav a { min-height:44px; display:flex; align-items:center; }
+@media(max-width:600px) {
+  .btn { min-height:44px; }
+  .actions>* { max-width:100%; }
+  .section-head>*,.contact-layout>*,.finder .estimator-layout>* { min-width:0; }
+  .footer-grid a { overflow-wrap:anywhere; }
+}
