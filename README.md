@@ -1,5 +1,7 @@
 # 3Es Solar Energy Solutions and Services
 
+For an AI or engineering handoff, see [AI_PROJECT_HANDOFF.md](AI_PROJECT_HANDOFF.md).
+
 **Work in progress: not production ready.** This repository contains an initial Next.js implementation. It does not yet meet the security, administration, deployment, and testing acceptance criteria in the supplied brief. Do not expose it to the public or use it to collect real customer data until those gaps are resolved.
 
 ## Local development
